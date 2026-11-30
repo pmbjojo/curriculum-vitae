@@ -9,7 +9,7 @@
     "lint": "biome check --write",
     "pdf": "bun run ./src/lib/generatePdf.tsx",
     "shadcn:add": "bun x --bun shadcn@latest add",
-    "shadcn:override": "bun x --bun shadcn@latest add --all --overwrite"
+    "shadcn:override": "bun x --bun shadcn@latest add accordion badge button card carousel popover table tabs tooltip --overwrite --yes"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
