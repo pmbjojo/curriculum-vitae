@@ -91,7 +91,7 @@ export function AnimatedGridPattern({
         resizeObserver.unobserve(ref);
       }
     };
-  }, [containerRef]);
+  }, []);
 
   return (
     <svg
@@ -120,7 +120,7 @@ export function AnimatedGridPattern({
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${id})`} />
-      <svg x={x} y={y} className="overflow-visible">
+      <svg x={x} y={y} className="overflow-visible" aria-hidden="true">
         {squares.map(({ pos: [x, y], id }, index) => (
           <motion.rect
             initial={{ opacity: 0 }}
@@ -132,7 +132,7 @@ export function AnimatedGridPattern({
               repeatType: "reverse",
             }}
             onAnimationComplete={() => updateSquarePosition(id)}
-            key={`${x}-${y}-${index}`}
+            key={`${id}-${x}-${y}`}
             width={width - 1}
             height={height - 1}
             x={x * width + 1}

@@ -25,7 +25,7 @@ export function displayInterval(
   formatStr: string = "MMM yyyy",
 ) {
   if (!dates.end)
-    return format(dates.start, formatStr, { locale: fr }) + " - Aujourd'hui";
+    return `${format(dates.start, formatStr, { locale: fr })} - Aujourd'hui`;
   return (
     format(dates.start, formatStr, { locale: fr }) +
     " - " +
