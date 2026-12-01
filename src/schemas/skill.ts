@@ -8,6 +8,8 @@ import {
 } from "lucide-react";
 import type { ForwardRefExoticComponent, RefAttributes } from "react";
 import { z } from "zod";
+
+import { keysOf } from "@/lib/object";
 import blazorIcon from "@/public/icons/blazor.svg";
 import csharpIcon from "@/public/icons/csharp.svg";
 import cssIcon from "@/public/icons/css.svg";
@@ -201,7 +203,7 @@ export const SSkill = z.object({
 export type TSkill = z.infer<typeof SSkill>;
 
 export const SSoftSkill = z.object({
-  name: z.literal(Object.keys(SoftSkillMeta) as (keyof typeof SoftSkillMeta)[]),
+  name: z.literal(keysOf(SoftSkillMeta)),
   description: z.string(),
 });
 

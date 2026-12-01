@@ -1,6 +1,7 @@
 import { format, formatDuration, intervalToDuration } from "date-fns";
 import { fr } from "date-fns/locale";
 import type { z } from "zod";
+
 import { resume } from "@/data";
 import type { SDates, TAddress } from "@/schemas/utils";
 

@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import Link from "next/link";
 import type { ReactNode } from "react";
+
 import { buttonVariants } from "../ui/button";
 
 export function LinkButton({

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Fragment } from "react";
+
 import { resume } from "@/data";
+
 import { Section } from "../section";
 
 export function References({ className }: { className?: string }) {
@@ -11,7 +13,7 @@ export function References({ className }: { className?: string }) {
           {resume.references.map((r) => (
             <Fragment key={r.name}>
               <tr>
-                <td className="font-bold pr-3">{r.name}</td>
+                <td className="pr-3 font-bold">{r.name}</td>
                 <td>
                   {r.position} ({r.company})
                 </td>

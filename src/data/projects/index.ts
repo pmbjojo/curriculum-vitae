@@ -1,4 +1,5 @@
 import type { TProject } from "@/schemas/project";
+
 import { beAnArtist } from "./be-an-artist";
 import { coinrankingApp } from "./coinranking-app";
 import { cybersecurityLab } from "./cybersecurity-lab";
@@ -27,6 +28,6 @@ export const projects: TProject[] = [
   dokkan,
   jetpackCompose,
   joesphine,
-].sort((a, b) => {
+].toSorted((a, b) => {
   return b.date.getTime() - a.date.getTime();
 });

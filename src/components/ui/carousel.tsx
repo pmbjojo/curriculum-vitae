@@ -6,6 +6,7 @@ import useEmblaCarousel, {
 } from "embla-carousel-react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import * as React from "react";
+
 import { Button } from "@/components/ui/button";
 
 type CarouselApi = UseEmblaCarouselType[1];
@@ -117,7 +118,6 @@ function Carousel({
         canScrollNext,
       }}
     >
-      {/* biome-ignore lint/a11y/useSemanticElements: WAI-ARIA carousel pattern (region + aria-roledescription) */}
       <div
         onKeyDownCapture={handleKeyDown}
         className={cn("relative", className)}
@@ -157,7 +157,6 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
   const { orientation } = useCarousel();
 
   return (
-    // biome-ignore lint/a11y/useSemanticElements: WAI-ARIA carousel slide pattern (group + aria-roledescription)
     <div
       role="group"
       aria-roledescription="slide"

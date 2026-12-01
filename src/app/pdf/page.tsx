@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+
 import { resume } from "@/data";
+
 import { CurriculumVitae } from "./_components/curriculum-vitae";
 import { Tools } from "./_components/tools";
 
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PdfPage() {
   return (
-    <div className="bg-accent flex">
+    <div className="flex bg-accent">
       <Tools />
       <CurriculumVitae />
     </div>

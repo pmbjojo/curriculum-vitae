@@ -8,7 +8,7 @@ export const contentType = "image/png";
 
 export default function Icon() {
   return new ImageResponse(
-    // biome-ignore lint/performance/noImgElement: Cannot use next/image in ImageResponse
+    // oxlint-disable-next-line nextjs/no-img-element -- next/image cannot render inside ImageResponse
     <img
       src={`https://joshua-jourdam.vercel.app/profile.jpg`}
       alt="Profile"

@@ -1,9 +1,17 @@
-import Markdown from "react-markdown";
+import Markdown, { type Components } from "react-markdown";
+
 import { resume } from "@/data";
 import { displayInterval } from "@/lib/utils";
 import type { TExperience } from "@/schemas/experience";
+
 import { Section } from "../section";
 import { Address, Description, Institution, InstitutionIcon } from "../utils";
+
+const inlineMarkdown: Components = {
+  p({ children }) {
+    return <span className="text-xs">{children}</span>;
+  },
+};
 
 export function Experience() {
   return (
@@ -16,17 +24,7 @@ export function Experience() {
               {e.tasks.map((t) =>
                 t.skills.map((s) => (
                   <li key={s} className="text-xs">
-                    <Markdown
-                      components={{
-                        p(props) {
-                          return (
-                            <span className="text-xs">{props.children}</span>
-                          );
-                        },
-                      }}
-                    >
-                      {s}
-                    </Markdown>
+                    <Markdown components={inlineMarkdown}>{s}</Markdown>
                   </li>
                 )),
               )}

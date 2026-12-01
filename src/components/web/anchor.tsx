@@ -13,10 +13,10 @@ export function Anchor({
 }) {
   const Tag = level;
   return (
-    <Tag className={cn("relative group", className)} id={id}>
+    <Tag className={cn("group relative", className)} id={id}>
       <a href={`#${id}`} aria-label={`Lien vers : ${children}`}>
         <span>{children}</span>
-        <span className="ml-1 opacity-0 transition-opacity group-hover:opacity-100 text-muted-foreground">
+        <span className="ml-1 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100">
           #
         </span>
       </a>

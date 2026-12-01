@@ -2,6 +2,7 @@
 
 import type { VariantProps } from "class-variance-authority";
 import { useMemo, useState } from "react";
+
 import { Badge, type badgeVariants } from "../ui/badge";
 
 export function BadgeList({

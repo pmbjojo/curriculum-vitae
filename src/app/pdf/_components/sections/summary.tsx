@@ -1,4 +1,5 @@
 import Markdown from "react-markdown";
+
 import { resume } from "@/data";
 
 export function Summary() {

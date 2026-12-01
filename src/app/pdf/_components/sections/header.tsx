@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType, CSSProperties, ReactNode } from "react";
 import { FiLinkedin } from "react-icons/fi";
+
 import { resume } from "@/data";
 import Profile from "@/public/profile.jpg";
 
@@ -20,15 +21,18 @@ export function Meta({
   return (
     <div className={cn("flex items-center gap-1", className)}>
       <div className="text-xs">{children}</div>
-      <Icon className="size-4 bg-cv-accent rounded-xs p-0.5 stroke-black" />
+      <Icon className="size-4 rounded-xs bg-cv-accent stroke-black p-0.5" />
     </div>
   );
 }
 
 export function Header({ color }: { color?: string }) {
+  const style: CSSProperties & { "--header-bg"?: string } = {
+    "--header-bg": color,
+  };
   return (
     <div
-      style={{ "--header-bg": color } as CSSProperties}
+      style={style}
       className="flex items-center justify-between bg-(--header-bg) p-6 text-white"
     >
       <div className="flex items-center gap-3">
@@ -48,11 +52,11 @@ export function Header({ color }: { color?: string }) {
 async function PersonalDetails() {
   return (
     <div className="flex flex-col">
-      <span className="text-2xl font-bold leading-tight">
+      <span className="text-2xl leading-tight font-bold">
         {resume.firstName}
       </span>
       <span className="text-xl leading-tight">{resume.lastName}</span>
-      <span className="text-cv-sm font-light leading-tight">
+      <span className="text-cv-sm leading-tight font-light">
         {differenceInYears(new Date(), new Date(resume.birthday))} ans
       </span>
     </div>

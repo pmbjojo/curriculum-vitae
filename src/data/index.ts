@@ -1,5 +1,7 @@
 import { intervalToDuration } from "date-fns";
+
 import { SResume, type TResume } from "@/schemas";
+
 import { education } from "./education";
 import { experience } from "./experience";
 import { languages } from "./languages";

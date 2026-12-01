@@ -1,6 +1,7 @@
 import { resume } from "@/data";
 import { displayInterval } from "@/lib/utils";
 import type { TEducation } from "@/schemas/education";
+
 import { Section } from "../section";
 import { Address, Description, Institution, InstitutionIcon } from "../utils";
 

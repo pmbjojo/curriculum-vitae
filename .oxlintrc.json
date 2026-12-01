@@ -1,22 +1,46 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "nextjs", "jsx-a11y"],
   "categories": {
-    "correctness": "off"
+    "correctness": "error",
+    "suspicious": "error"
   },
   "jsPlugins": ["@shadcn/lint"],
   "rules": {
+    "react/react-in-jsx-scope": "off",
     "shadcn/no-restyle": [
       "error",
       {
         "allow": ["layout"],
         "contracts": [
-          { "pattern": "^Card$", "allow": ["layout", "spacing", "effects"] },
-          { "pattern": "^CardContent$", "allow": ["layout", "spacing"] },
-          { "pattern": "^CarouselContent$", "allow": ["layout", "pb-1"] },
-          { "pattern": "^Button$", "allow": ["layout", "rounded-full"] },
-          { "pattern": "^AccordionTrigger$", "allow": ["layout", "font-bold"] },
-          { "pattern": "^Table$", "allow": ["layout", "border"] },
-          { "pattern": "^AnimatedGridPattern$", "allow": ["layout", "effects"] }
+          {
+            "pattern": "^Card$",
+            "allow": ["layout", "spacing", "effects"]
+          },
+          {
+            "pattern": "^CardContent$",
+            "allow": ["layout", "spacing"]
+          },
+          {
+            "pattern": "^CarouselContent$",
+            "allow": ["layout", "pb-1"]
+          },
+          {
+            "pattern": "^Button$",
+            "allow": ["layout", "rounded-full"]
+          },
+          {
+            "pattern": "^AccordionTrigger$",
+            "allow": ["layout", "font-bold"]
+          },
+          {
+            "pattern": "^Table$",
+            "allow": ["layout", "border"]
+          },
+          {
+            "pattern": "^AnimatedGridPattern$",
+            "allow": ["layout", "effects"]
+          }
         ]
       }
     ],
@@ -43,8 +67,15 @@
       "rules": {
         "shadcn/no-restyle": "off",
         "shadcn/no-arbitrary-values": "off",
-        "shadcn/require-static-classes": "off"
+        "shadcn/require-static-classes": "off",
+        "no-shadow": "off",
+        "react/set-state-in-effect": "off",
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "typescript/consistent-return": "off"
       }
     }
-  ]
+  ],
+  "options": {
+    "typeAware": true
+  }
 }

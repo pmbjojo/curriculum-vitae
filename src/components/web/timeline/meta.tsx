@@ -6,7 +6,9 @@ import {
   GitFork,
   MapPin,
 } from "lucide-react";
+
 import type { TAddress } from "@/schemas/utils";
+
 import { LinkButton } from "../link-button";
 import { MapLink } from "../map-link";
 
@@ -59,7 +61,7 @@ export function Period({ children }: { children: string }) {
 
 export function WebSite({ href }: { href: string }) {
   return (
-    <div className="flex items-center gap-1 ">
+    <div className="flex items-center gap-1">
       <ExternalLink className="size-4" />
       <LinkButton href={href}>Visit</LinkButton>
     </div>

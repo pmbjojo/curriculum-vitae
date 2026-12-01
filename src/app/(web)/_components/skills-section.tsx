@@ -1,6 +1,7 @@
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import Link from "next/link";
+
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -38,6 +39,7 @@ export default function SkillsSection() {
             loop: true,
           }}
           plugins={[
+            // oxlint-disable-next-line react/capitalized-calls -- Autoplay is an Embla plugin factory, not a component
             Autoplay({
               delay: 5000,
             }),

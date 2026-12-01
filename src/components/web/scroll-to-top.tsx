@@ -3,7 +3,15 @@
 import { ArrowUpIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
+
 import { Button } from "@/components/ui/button";
+
+const scrollToTop = () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+};
 
 const ScrollToTopButton = () => {
   const [showButton, setShowButton] = useState(false);
@@ -21,13 +29,6 @@ const ScrollToTopButton = () => {
       window.removeEventListener("scroll", checkScroll);
     };
   }, [checkScroll]);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
 
   return (
     <AnimatePresence>

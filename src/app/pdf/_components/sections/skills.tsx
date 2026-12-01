@@ -1,5 +1,6 @@
 import { resume } from "@/data";
 import type { TSkill } from "@/schemas/skill";
+
 import { Section } from "../section";
 
 const skills: TSkill[] = [
