@@ -40,8 +40,9 @@ Swiss/engineering: IBM Plex, square shapes, pure greys, one loud orange.
   border.
 - **Greys** have zero chroma.
 - **Orange** (`primary`, `ring`, `cv-accent`) is rare: primary buttons, the
-  focus ring, timeline markers, the active tab, PDF icon chips, one element
-  per social image. Links keep the text color with a `brand-ink` underline.
+  focus ring, timeline markers and ruler ticks, the active tab, PDF icon
+  chips, one element per social image. Small orange text uses `brand-ink`;
+  links keep the text color with a `brand-ink` underline.
   Body text, badges and large areas stay grey.
 - **Mono** (`font-mono`) marks metadata: dates, durations, technology
   badges, `// SECTION` eyebrows. Headings, body, buttons and tabs use sans.
