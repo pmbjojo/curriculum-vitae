@@ -5,6 +5,9 @@ bullet, project, degree, reference, language, hobby, skill group and soft
 skill, kept even when no surface shows it any more. Nothing is deleted to
 shorten the CV; an entry is hidden instead (`show: []`), so the record stays a
 full history of what was done and an old entry can come back with one line.
+Rewording or merging is not deleting: when a new entry says everything an old
+one did, the old one is replaced, not hidden, since keeping it adds nothing to
+the history.
 
 Every entry carries a required `show` listing the surfaces it appears on
 (`"web"`, `"pdf"`). This one mechanism replaces the per-type flags it grew out
