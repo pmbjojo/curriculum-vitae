@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, setSystemTime, test } from "bun:test";
 
-import { keysOf } from "./object";
 import { displayDuration, displayInterval, fileName, mapLink } from "./utils";
 
 afterEach(() => {
@@ -66,8 +65,4 @@ test("mapLink builds a Google Maps search for an address", () => {
   ).toBe(
     "https://www.google.com/maps/search/?api=1&query=10 boulevard Jean Jeanneteau+Angers+Maine-et-Loire+49100+France",
   );
-});
-
-test("keysOf returns the own keys of an object literal", () => {
-  expect(keysOf({ GitHub: 1, LinkedIn: 2 })).toEqual(["GitHub", "LinkedIn"]);
 });
