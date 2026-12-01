@@ -54,7 +54,7 @@ export const softSkills: TSoftSkill[] = [
     description:
       "Je n'hésite pas à prendre des initiatives pour faire avancer les projets et proposer des améliorations, tout en restant à l'écoute de l'équipe.",
     example:
-      "Contribution aux choix techniques et à l'industrialisation du projet (Qstomize)",
+      "Adoption de GitHub Copilot et des agents IA dans l'équipe (Qstomize)",
     show: ["web", "pdf"],
   },
 ];
