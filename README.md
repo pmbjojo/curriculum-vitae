@@ -22,12 +22,12 @@ Traditional CVs are static and limited in interactivity. By leveraging web techn
 - **Lucide Icons**: Modern, consistent icon set
 - **Vercel Analytics**: Simple analytics for deployment
 - **Zod**: TypeScript-first schema declaration and validation
-- **Puppeteer**: Headless Chrome Node.js API for PDF generation
+- **Playwright**: Headless Chromium for PDF generation and visual tests
 
 ## Features
 
 - Interactive, responsive web CV
-- PDF export (with Puppeteer or @react-pdf/renderer)
+- PDF export (printed from the /pdf route with Playwright)
 - Light/dark mode toggle
 - Multi-language support (EN/FR)
 - Modular, easily extensible data structure
@@ -100,7 +100,7 @@ This project is designed to be easily adapted for your own use. Here’s how you
 ## Scripts
 
 - `dev` : Start development server
-- `pdf` : Generate a PDF of the pdf page using puppeteer (must be manually triggered after each update)
+- `pdf` : Generate a PDF of the pdf page using Playwright (must be manually triggered after each update)
 - `add` : Shortcut to shadcn cli add script
 
 ## Credits
