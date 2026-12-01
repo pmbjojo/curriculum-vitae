@@ -1,15 +1,5 @@
-import {
-  CircleHelp,
-  Handshake,
-  Lightbulb,
-  type LucideProps,
-  PersonStanding,
-  Scale,
-} from "lucide-react";
-import type { ForwardRefExoticComponent, RefAttributes } from "react";
 import { z } from "zod";
 
-import { keysOf } from "@/lib/object";
 import blazorIcon from "@/public/icons/blazor.svg";
 import csharpIcon from "@/public/icons/csharp.svg";
 import cssIcon from "@/public/icons/css.svg";
@@ -172,29 +162,22 @@ export const SkillMeta = {
 
 export type Skill = keyof typeof SkillMeta;
 
-export const SoftSkillMeta = {
-  Pédagogie: { icon: Handshake },
-  Curiosité: { icon: CircleHelp },
-  Initiative: { icon: Lightbulb },
-  "Esprit critique": { icon: Scale },
-  Autonomie: { icon: PersonStanding },
-  "Esprit d'équipe": { icon: PersonStanding },
-  Créativité: { icon: Lightbulb },
-  Rigueur: { icon: Scale },
-  Communication: { icon: PersonStanding },
-  "Gestion du stress": { icon: PersonStanding },
-  "Gestion du temps": { icon: PersonStanding },
-  Adaptabilité: { icon: PersonStanding },
-} satisfies Record<
-  string,
-  {
-    icon: ForwardRefExoticComponent<
-      Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>
-    >;
-  }
->;
+export const softSkillNames = [
+  "Pédagogie",
+  "Curiosité",
+  "Initiative",
+  "Esprit critique",
+  "Autonomie",
+  "Esprit d'équipe",
+  "Créativité",
+  "Rigueur",
+  "Communication",
+  "Gestion du stress",
+  "Gestion du temps",
+  "Adaptabilité",
+] as const;
 
-export type SoftSkill = keyof typeof SoftSkillMeta;
+export type SoftSkill = (typeof softSkillNames)[number];
 
 export const SSkill = z.object({
   domain: z.string(),
@@ -203,8 +186,10 @@ export const SSkill = z.object({
 export type TSkill = z.infer<typeof SSkill>;
 
 export const SSoftSkill = z.object({
-  name: z.literal(keysOf(SoftSkillMeta)),
+  name: z.enum(softSkillNames),
   description: z.string(),
+  /** One concrete fact from the experience data that backs the skill. */
+  example: z.string(),
 });
 
 export type TSoftSkill = z.infer<typeof SSoftSkill>;

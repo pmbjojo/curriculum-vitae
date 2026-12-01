@@ -31,8 +31,8 @@
   --color-brand-ink: var(--brand-ink);
 }
 
-/* Tokens outside the shadcn theme: the PDF print palette and the animated
-   background grid. */
+/* Tokens outside the shadcn theme: the PDF print palette, the animated
+   background grid and the tech strip's scroll. */
 @theme inline {
   --color-cv-accent: var(--signal);
   --color-cv-muted: var(--color-neutral-800);
@@ -40,4 +40,25 @@
   --color-grid: var(--color-neutral-400);
   --text-cv-xs: 0.7rem;
   --text-cv-sm: 0.825rem;
+  --animate-marquee: marquee 45s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Pauses a running animation, e.g. the tech strip on hover. */
+@utility paused {
+  animation-play-state: paused;
+}
+
+/* Minor graduations above the soft-skills ruler: a hairline every 2.5%. */
+@utility ruler-graduations {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-border) 0 1px,
+    transparent 1px 2.5%
+  );
 }

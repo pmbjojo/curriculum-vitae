@@ -7,14 +7,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-} from "@/components/ui/table";
-import { BadgeList } from "@/components/web/badge-list";
-import {
   Address,
   Content,
   Department,
@@ -30,6 +22,8 @@ import {
 } from "@/components/web/timeline";
 import { resume } from "@/data";
 import { displayInterval } from "@/lib/utils";
+
+import { TaskDetails } from "./_components/task-details";
 
 export default function ExperienceTab() {
   return (
@@ -75,46 +69,7 @@ export default function ExperienceTab() {
                     {t.title}
                   </AccordionTrigger>
                   <AccordionContent>
-                    <Table className="border text-sm">
-                      <TableBody>
-                        <TableRow>
-                          <TableHead>Objectif</TableHead>
-                          <TableCell className="wrap-break-word whitespace-normal">
-                            {t.goal}
-                          </TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableHead>Description</TableHead>
-                          <TableCell className="wrap-break-word whitespace-pre-line">
-                            {t.description}
-                          </TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableHead>Responsabilités</TableHead>
-                          <TableCell className="wrap-break-word whitespace-normal">
-                            {t.roles.join(", ")}
-                          </TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableHead>Résultats</TableHead>
-                          <TableCell className="wrap-break-word whitespace-normal">
-                            <ul className="list-inside list-disc">
-                              {t.results.map((r) => (
-                                <li key={r}>{r}</li>
-                              ))}
-                            </ul>
-                          </TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableHead>Technologies</TableHead>
-                          <TableCell className="wrap-break-word whitespace-normal">
-                            <div className="flex gap-1">
-                              <BadgeList items={t.technologies} max={5} />
-                            </div>
-                          </TableCell>
-                        </TableRow>
-                      </TableBody>
-                    </Table>
+                    <TaskDetails task={t} />
                   </AccordionContent>
                 </AccordionItem>
               ))}
