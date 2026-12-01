@@ -7,7 +7,7 @@ import type { ComponentType, CSSProperties, ReactNode } from "react";
 import { FiLinkedin } from "react-icons/fi";
 
 import { resume } from "@/data";
-import Profile from "@/public/profile.jpg";
+import Profile from "@/public/profile-cutout.png";
 
 export function Meta({
   Icon,
@@ -36,7 +36,11 @@ export function Header({ color }: { color?: string }) {
       className="flex items-center justify-between bg-(--header-bg) px-6 py-5 text-white"
     >
       <div className="flex items-center gap-3">
-        <Image src={Profile} alt="Profile" className="size-24 object-cover" />
+        <Image
+          src={Profile}
+          alt={`Portrait de ${resume.firstName} ${resume.lastName}`}
+          className="size-24 object-cover"
+        />
         <PersonalDetails />
       </div>
       <div className="text-3xl font-bold">{resume.title}</div>

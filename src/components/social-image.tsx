@@ -21,7 +21,7 @@ export default async function Image() {
         display: "flex",
         alignItems: "center",
         gap: 64,
-        padding: "0 80px 16px",
+        padding: "0 96px 0 80px",
         backgroundColor: ogColors.background,
         color: ogColors.foreground,
         fontFamily: '"IBM Plex Sans"',
@@ -67,24 +67,40 @@ export default async function Image() {
           {resume.keywords.join(" · ")}
         </div>
       </div>
-      {/* oxlint-disable-next-line nextjs/no-img-element -- next/image cannot render inside ImageResponse */}
-      <img
-        src={photo}
-        alt="Profile"
-        width={360}
-        height={360}
-        style={{ objectFit: "cover", border: `1px solid ${ogColors.border}` }}
-      />
+      {/* The hero's portrait: a hairline frame over an offset orange block. */}
       <div
         style={{
-          position: "absolute",
-          left: 0,
-          bottom: 0,
-          width: "100%",
-          height: 16,
-          backgroundColor: ogColors.signal,
+          display: "flex",
+          position: "relative",
+          width: 360,
+          height: 360,
         }}
-      />
+      >
+        <div
+          style={{
+            position: "absolute",
+            top: 16,
+            left: 16,
+            width: 360,
+            height: 360,
+            backgroundColor: ogColors.signal,
+          }}
+        />
+        {/* oxlint-disable-next-line nextjs/no-img-element -- next/image cannot render inside ImageResponse */}
+        <img
+          src={photo}
+          alt={`Portrait de ${resume.firstName} ${resume.lastName}`}
+          width={360}
+          height={360}
+          style={{
+            position: "absolute",
+            objectFit: "cover",
+            objectPosition: "top",
+            backgroundColor: ogColors.background,
+            border: `1px solid ${ogColors.border}`,
+          }}
+        />
+      </div>
     </div>,
     {
       ...size,

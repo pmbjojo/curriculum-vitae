@@ -33,8 +33,10 @@ export async function ogFonts() {
   ] as const;
 }
 
-/** The profile photo as a data URL, read from disk instead of production. */
+/** The cut-out profile photo as a data URL, read from disk. */
 export async function ogProfilePhoto() {
-  const photo = await readFile(join(process.cwd(), "public/profile.jpg"));
-  return `data:image/jpeg;base64,${photo.toString("base64")}`;
+  const photo = await readFile(
+    join(process.cwd(), "public/profile-cutout.png"),
+  );
+  return `data:image/png;base64,${photo.toString("base64")}`;
 }
