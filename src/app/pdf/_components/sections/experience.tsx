@@ -7,6 +7,10 @@ import type { TExperience } from "@/schemas/experience";
 import { Section } from "../section";
 import { Address, Description, Institution, InstitutionIcon } from "../utils";
 
+// The CV must fit on one A4 page: the PDF shows each job's first bullets only
+// (the website shows them all), so list a job's skills by importance.
+const MAX_BULLETS_PER_JOB = 3;
+
 const inlineMarkdown: Components = {
   p({ children }) {
     return <span className="text-xs">{children}</span>;
@@ -21,13 +25,14 @@ export function Experience() {
           <li key={e.website}>
             <ExperienceHeader experience={e} />
             <ul className="list-inside list-disc">
-              {e.tasks.map((t) =>
-                t.skills.map((s) => (
+              {e.tasks
+                .flatMap((t) => t.skills)
+                .slice(0, MAX_BULLETS_PER_JOB)
+                .map((s) => (
                   <li key={s} className="text-xs">
                     <Markdown components={inlineMarkdown}>{s}</Markdown>
                   </li>
-                )),
-              )}
+                ))}
             </ul>
           </li>
         ))}
