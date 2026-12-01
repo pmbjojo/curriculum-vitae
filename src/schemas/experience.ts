@@ -30,5 +30,8 @@ export const SExperience = z.object({
   methodologies: z.array(z.string()),
   website: z.url(),
   icon: z.string(),
+  // How the job appears on the one-page PDF; see src/lib/pdf.ts.
+  showInPdf: z.boolean().optional(),
+  pdfBullets: z.int().positive().optional(),
 });
 export type TExperience = z.infer<typeof SExperience>;

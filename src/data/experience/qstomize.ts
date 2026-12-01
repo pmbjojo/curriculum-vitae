@@ -17,6 +17,8 @@ export const qstomize: TExperience = {
     start: new Date("2025-11-03"),
   },
   icon: "/qstomize.jpg",
+  // The current job and the core of the .NET profile: it gets the most room.
+  pdfBullets: 5,
   description: `
     Qstomize est une filiale du groupe Renault spécialisée dans la personnalisation de véhicules, à destination des particuliers comme des entreprises.
     Dans ce contexte, j'ai contribué à la transformation de l'infrastructure applicative en mettant en place un écosystème conteneurisé et automatisé.
@@ -36,7 +38,7 @@ export const qstomize: TExperience = {
   `,
       goal: "Digitaliser, fiabiliser et automatiser les processus d'homologation des véhicules modifiés afin d'assurer la conformité réglementaire européenne tout en améliorant la productivité opérationnelle.",
       roles: [
-        "Conception de l'architecture applicative (DDD / Clean Architecture)",
+        "Conception de l'architecture applicative (vertical slices)",
         "Développement full stack (backend et interface utilisateur)",
         "Modélisation des processus métier d'homologation",
         "Mise en place de workflows distribués et résilients",
@@ -50,13 +52,11 @@ export const qstomize: TExperience = {
         "Capacité à gérer des processus complexes multi-étapes à l'échelle européenne",
       ],
       skills: [
-        "Conception d'une architecture applicative basée sur **DDD** pour structurer un domaine métier complexe",
         "Développement d'applications web full stack en **C#** avec **.NET** et **Blazor**",
+        "Conception d'une architecture en **vertical slices** pour structurer un domaine métier complexe, chaque fonctionnalité regroupant ses couches de bout en bout",
         "Modélisation et implémentation de workflows métier distribués avec **Temporal.io**",
         "Automatisation de la génération de documents réglementaires (certificats, attestations) à partir de données métier",
         "Mise en place de mécanismes de résilience (retries, gestion des erreurs, idempotence) dans des systèmes distribués",
-        "Conteneurisation des services avec **Docker** et intégration dans un environnement orchestré",
-        "Mise en place de pipelines **CI/CD** avec **GitLab** pour automatiser build, test et déploiement",
         "Collaboration via **revues de code** et amélioration continue de la qualité logicielle",
       ],
       technologies: [
@@ -95,12 +95,9 @@ export const qstomize: TExperience = {
         "Meilleure observabilité et contrôle des processus applicatifs",
       ],
       skills: [
-        "DevOps",
-        "Conteneurisation",
-        "Orchestration de services",
-        "Intégration continue",
-        "Architecture logicielle",
-        "Administration système Linux",
+        "Migration d'applications **.NET Framework** vers **.NET Core** pour un déploiement multi-plateforme en conteneurs",
+        "Conception et administration d'un cluster **Docker Swarm** on-premise remplaçant des VM Windows monolithiques",
+        "Industrialisation des déploiements avec des pipelines **CI/CD GitLab** et administration système **Linux**",
       ],
       technologies: [
         "Docker",
@@ -114,5 +111,5 @@ export const qstomize: TExperience = {
     },
   ],
   technologies: [".NET Core", "Blazor", "Docker", "GitLab"],
-  methodologies: ["Agile", "Domain-Driven Design", "Clean Architecture"],
+  methodologies: ["Agile", "Vertical Slice Architecture"],
 };

@@ -5,16 +5,16 @@ import { SoftSkills } from "./soft-skills";
 import { TechStrip } from "./tech-strip";
 
 export const skills: Skill[] = [
-  "React",
-  "Next.js",
-  "TypeScript",
   ".NET",
-  "Tailwind CSS",
-  "Linux",
-  "HTML",
   "C#",
   "Blazor",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Tailwind CSS",
+  "Linux",
   "Git",
+  "HTML",
   "CSS",
 ];
 
