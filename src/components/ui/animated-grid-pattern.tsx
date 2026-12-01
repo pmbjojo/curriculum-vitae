@@ -1,8 +1,8 @@
 "use client";
 
+import { cn } from "cn";
 import { motion } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 
 interface AnimatedGridPatternProps {
   width?: number;

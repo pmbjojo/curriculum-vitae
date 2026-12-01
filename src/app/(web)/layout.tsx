@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { Briefcase, FolderGit2, GraduationCap } from "lucide-react";
 import { motion } from "motion/react";
 import { type ReactNode, Suspense, useRef } from "react";
@@ -8,7 +9,6 @@ import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 import { ModeToggle } from "@/components/web/mode-toggle";
 import ScrollToTopButton from "@/components/web/scroll-to-top";
 import { TabButton } from "@/components/web/tab-button";
-import { cn } from "@/lib/utils";
 import { Hero } from "./_components/hero/hero";
 import { ScrollToJourneyButton } from "./_components/scroll-to-journey-button";
 

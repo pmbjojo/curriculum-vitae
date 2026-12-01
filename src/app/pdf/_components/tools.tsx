@@ -1,9 +1,10 @@
 "use client";
 
+import { cn } from "cn";
 import { Download, Printer } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { cn, fileName } from "@/lib/utils";
+import { fileName } from "@/lib/utils";
 
 export function Tools() {
   return (

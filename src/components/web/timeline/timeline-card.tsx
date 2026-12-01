@@ -1,6 +1,6 @@
+import { cn } from "cn";
 import { motion } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "@/lib/utils";
 import { Anchor } from "../anchor";
 
 export function TimelineCard({

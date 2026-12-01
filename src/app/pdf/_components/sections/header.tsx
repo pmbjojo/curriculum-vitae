@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { differenceInYears } from "date-fns";
 import { Car, Globe, Mail, Phone } from "lucide-react";
 import Image from "next/image";
@@ -5,7 +6,6 @@ import Link from "next/link";
 import type { ComponentType, ReactNode } from "react";
 import { FiLinkedin } from "react-icons/fi";
 import { resume } from "@/data";
-import { cn } from "@/lib/utils";
 import Profile from "@/public/profile.jpg";
 
 export function Meta({
