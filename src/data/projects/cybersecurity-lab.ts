@@ -20,5 +20,5 @@ export const cybersecurityLab: TProject = {
   type: "Académique",
   date: new Date("2022-01-01"),
   repository: "https://github.com/pmbjojo/cybersecurity-lab",
-  pdf: false,
+  show: ["web"],
 };

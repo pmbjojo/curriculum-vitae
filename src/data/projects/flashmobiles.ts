@@ -10,5 +10,5 @@ export const flashmobiles: TProject = {
   technologies: ["Python", "Tornado", "Raspberry Pi", "JavaScript"],
   type: "Académique",
   date: new Date("2021-01-01"),
-  pdf: false,
+  show: ["web"],
 };

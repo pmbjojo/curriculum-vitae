@@ -16,11 +16,12 @@ import {
   WebSite,
 } from "@/components/web/timeline";
 import { resume } from "@/data";
+import { shownOn } from "@/lib/surface";
 
 export default function ProjectsTab() {
   return (
     <Timeline>
-      {resume.projects.map((p, i) => (
+      {shownOn(resume.projects, "web").map((p, i) => (
         <TimelineCard index={i} key={p.title} className="flex flex-col gap-3">
           <Header>
             <HeaderTop>

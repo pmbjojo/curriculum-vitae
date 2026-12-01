@@ -21,6 +21,7 @@ import {
   Title,
 } from "@/components/web/timeline";
 import { resume } from "@/data";
+import { shownOn } from "@/lib/surface";
 import { displayInterval } from "@/lib/utils";
 
 import { TaskDetails } from "./_components/task-details";
@@ -28,7 +29,7 @@ import { TaskDetails } from "./_components/task-details";
 export default function ExperienceTab() {
   return (
     <Timeline>
-      {resume.experience.map((e, i) => (
+      {shownOn(resume.experience, "web").map((e, i) => (
         <TimelineCard
           key={e.address.institution}
           index={i}
@@ -63,7 +64,7 @@ export default function ExperienceTab() {
               <div>Méthodologies : {e.methodologies.join(", ")}</div>
             )}
             <Accordion multiple>
-              {e.tasks.map((t) => (
+              {shownOn(e.tasks, "web").map((t) => (
                 <AccordionItem value={t.title} key={t.title}>
                   <AccordionTrigger className="text-sm font-bold">
                     {t.title}

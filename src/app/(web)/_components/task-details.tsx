@@ -16,16 +16,21 @@ export function TaskDetails({ task }: { task: Task }) {
       ),
     },
     { label: "Responsabilités", content: task.roles.join(", ") },
-    {
-      label: "Résultats",
-      content: (
-        <ul className="list-inside list-disc">
-          {task.results.map((r) => (
-            <li key={r}>{r}</li>
-          ))}
-        </ul>
-      ),
-    },
+    // A task still in preparation has no results yet: leave the row out.
+    ...(task.results.length > 0
+      ? [
+          {
+            label: "Résultats",
+            content: (
+              <ul className="list-inside list-disc">
+                {task.results.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+            ),
+          },
+        ]
+      : []),
     {
       label: "Technologies",
       content: (

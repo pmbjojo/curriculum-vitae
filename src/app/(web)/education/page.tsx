@@ -19,12 +19,13 @@ import {
   Title,
 } from "@/components/web/timeline";
 import { resume } from "@/data";
+import { shownOn } from "@/lib/surface";
 import { displayInterval } from "@/lib/utils";
 
 export default function EducationTab() {
   return (
     <Timeline>
-      {resume.education.map((e, i) => (
+      {shownOn(resume.education, "web").map((e, i) => (
         <TimelineCard key={e.degree} index={i} className="flex flex-col gap-3">
           <div className="flex items-center gap-3">
             <Image

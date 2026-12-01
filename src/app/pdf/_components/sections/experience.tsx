@@ -1,7 +1,8 @@
 import Markdown, { type Components } from "react-markdown";
 
 import { resume } from "@/data";
-import { pdfJobs, pickPdfBullets } from "@/lib/pdf";
+import { pdfBullets } from "@/lib/pdf";
+import { shownOn } from "@/lib/surface";
 import { displayInterval } from "@/lib/utils";
 import type { TExperience } from "@/schemas/experience";
 
@@ -18,11 +19,11 @@ export function Experience() {
   return (
     <Section title="Expérience">
       <ul className="flex flex-col gap-1">
-        {pdfJobs(resume.experience).map((e) => (
+        {shownOn(resume.experience, "pdf").map((e) => (
           <li key={e.website}>
             <ExperienceHeader experience={e} />
             <ul className="list-inside list-disc">
-              {pickPdfBullets(e).map((s) => (
+              {pdfBullets(e).map((s) => (
                 <li key={s} className="text-xs">
                   <Markdown components={inlineMarkdown}>{s}</Markdown>
                 </li>

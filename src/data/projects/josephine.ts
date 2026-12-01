@@ -20,5 +20,5 @@ export const joesphine: TProject = {
   date: new Date("2025-06-01"),
   repository: "https://github.com/leolsvg/josephine",
   website: "https://josephine-cherbourg.fr/",
-  pdf: true,
+  show: ["web", "pdf"],
 };

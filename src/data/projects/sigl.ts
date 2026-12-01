@@ -21,5 +21,5 @@ export const sigl: TProject = {
   type: "Académique",
   date: new Date("2024-01-01"),
   repository: "https://gitlab.com/pmbjojo/sigl",
-  pdf: true,
+  show: ["web"],
 };

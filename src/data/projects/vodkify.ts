@@ -12,5 +12,5 @@ export const vodkify: TProject = {
   date: new Date("2024-01-01"),
   repository: "https://github.com/pmbjojo/vodkify",
   website: "https://vodkify.vercel.app",
-  pdf: false,
+  show: ["web"],
 };

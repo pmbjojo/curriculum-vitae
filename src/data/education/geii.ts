@@ -80,5 +80,5 @@ export const geii: TEducation = {
       ],
     },
   ],
-  pdf: true,
+  show: ["web", "pdf"],
 };

@@ -10,5 +10,5 @@ export const beAnArtist: TProject = {
   type: "Académique",
   date: new Date("2022-01-01"),
   repository: "https://github.com/pmbjojo/be-an-artist",
-  pdf: true,
+  show: ["web"],
 };

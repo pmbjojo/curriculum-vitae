@@ -1,6 +1,6 @@
-import type { TExperience } from "@/schemas/experience";
+import { defineJob, defineTask } from "@/schemas/experience";
 
-export const sdel: TExperience = {
+export const sdel = defineJob({
   title: "Développeur logiciel",
   department: "Recherche et Développement",
   contract: "Apprentissage",
@@ -18,10 +18,11 @@ export const sdel: TExperience = {
     end: new Date("2024-08-31"),
   },
   icon: "/vinci.png",
+  show: ["web", "pdf"],
   description:
     "Au sein de l'équipe de développement logiciel du service R&D, j'ai principalement été chargé d'introduire de nouvelles technologies et de moderniser les composants logiciels existants. Mon travail s'est inscrit dans un contexte industriel exigeant, lié aux systèmes de contrôle et de supervision utilisés dans le secteur de l'énergie. Cette expérience m'a permis de monter en autonomie et de développer des compétences en développement web, en programmation embarquée ainsi qu'en rigueur dans un environnement normé.",
   tasks: [
-    {
+    defineTask({
       title:
         "Conception et développement d'une application web embarquée pour la configuration d'automates industriels",
       description: `L'application permet de configurer et de superviser des automates industriels.
@@ -51,11 +52,26 @@ export const sdel: TExperience = {
         "Retour positif de l'équipe concernant l'expérience de développement par rapport à l'ancienne application",
       ],
       skills: [
-        "Conception et développement d'une application pour la configuration d'automates industriels avec **React** et **TypeScript**",
-        "Développement d'une **API REST** embarquée en **C++** avec Pistache",
-        "Spécification **OpenAPI** et intégration avec des outils de génération de code pour l'application front-end",
-        "Test des composants d'interface avec **React Testing Library** et **Vitest**",
-        "**Formation** de 2 développeurs à l'utilisation de React et à l'architecture de l'application",
+        {
+          text: "Conception et développement d'une application pour la configuration d'automates industriels avec **React** et **TypeScript**",
+          show: ["pdf"],
+        },
+        {
+          text: "Développement d'une **API REST** embarquée en **C++** avec Pistache",
+          show: ["pdf"],
+        },
+        {
+          text: "Spécification **OpenAPI** et intégration avec des outils de génération de code pour l'application front-end",
+          show: [],
+        },
+        {
+          text: "Test des composants d'interface avec **React Testing Library** et **Vitest**",
+          show: [],
+        },
+        {
+          text: "**Formation** de 2 développeurs à l'utilisation de React et à l'architecture de l'application",
+          show: [],
+        },
       ],
       technologies: [
         "TypeScript",
@@ -79,8 +95,9 @@ export const sdel: TExperience = {
         "Yocto Project",
         "Apache 2",
       ],
-    },
-    {
+      show: ["web", "pdf"],
+    }),
+    defineTask({
       title:
         "Mise en place d'une plateforme de génération de systèmes d'exploitation Linux pour des équipements embarqués",
       description: `La plateforme permet de générer des images Linux personnalisées pour des équipements embarqués.
@@ -109,9 +126,18 @@ export const sdel: TExperience = {
         "Simplification du processus de déploiement et de mise à jour",
       ],
       skills: [
-        "Conception et personnalisation d'images **Linux** pour équipements embarqués avec **Yocto Project**",
-        "Création de recettes **Bitbake** pour compiler et intégrer les logiciels internes à l'image système",
-        "Configuration du **noyau Linux**, du **bootloader** et des **services systemd** pour cibles embarquées i386 et ARM",
+        {
+          text: "Conception et personnalisation d'images **Linux** pour équipements embarqués avec **Yocto Project**",
+          show: ["pdf"],
+        },
+        {
+          text: "Création de recettes **Bitbake** pour compiler et intégrer les logiciels internes à l'image système",
+          show: [],
+        },
+        {
+          text: "Configuration du **noyau Linux**, du **bootloader** et des **services systemd** pour cibles embarquées i386 et ARM",
+          show: [],
+        },
       ],
       technologies: [
         "Linux",
@@ -123,7 +149,8 @@ export const sdel: TExperience = {
         "Bitbake",
         "C++",
       ],
-    },
+      show: ["web", "pdf"],
+    }),
   ],
   technologies: [
     "TypeScript",
@@ -134,4 +161,4 @@ export const sdel: TExperience = {
     "Linux",
   ],
   methodologies: ["Agile", "Backlog produit", "Sprints", "Redmine", "SVN"],
-};
+});

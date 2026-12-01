@@ -1,4 +1,5 @@
 import { resume } from "@/data";
+import { shownOn } from "@/lib/surface";
 
 import { Section } from "../section";
 import { Description } from "../utils";
@@ -7,8 +8,7 @@ export function Projects({ className }: { className?: string }) {
   return (
     <Section title="Projets" className={className}>
       <ul>
-        {resume.projects
-          .filter((p) => p.pdf)
+        {shownOn(resume.projects, "pdf")
           .toSorted((a, b) => b.date.getTime() - a.date.getTime())
           .map((p) => (
             <li key={p.name}>

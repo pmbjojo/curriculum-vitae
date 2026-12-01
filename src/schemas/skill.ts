@@ -12,6 +12,8 @@ import reactIcon from "@/public/icons/react.svg";
 import tailwindcssIcon from "@/public/icons/tailwindcss.svg";
 import typescriptIcon from "@/public/icons/typescript.svg";
 
+import { showOn } from "./surface";
+
 export const SkillMeta = {
   React: { icon: reactIcon, url: "https://reactjs.org/" },
   "Next.js": { icon: nextjsIcon, url: "https://nextjs.org/" },
@@ -182,6 +184,7 @@ export type SoftSkill = (typeof softSkillNames)[number];
 export const SSkill = z.object({
   domain: z.string(),
   items: z.array(z.string()),
+  show: showOn("pdf"),
 });
 export type TSkill = z.infer<typeof SSkill>;
 
@@ -190,6 +193,7 @@ export const SSoftSkill = z.object({
   description: z.string(),
   /** One concrete fact from the experience data that backs the skill. */
   example: z.string(),
+  show: showOn("web", "pdf"),
 });
 
 export type TSoftSkill = z.infer<typeof SSoftSkill>;
