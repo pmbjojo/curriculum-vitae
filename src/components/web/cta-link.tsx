@@ -3,8 +3,9 @@ import { cn } from "cn";
 import type { ComponentProps } from "react";
 
 /**
- * Large call-to-action links for the hero: an ink button with an orange edge
- * that widens on hover, and an outline style for secondary actions.
+ * Large call-to-action links (the hero, the PDF page toolbar): an ink button
+ * with an orange edge that widens on hover, and an outline style for
+ * secondary actions.
  */
 const ctaLinkVariants = cva(
   "group inline-flex h-12 items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -36,5 +37,28 @@ export function CtaLink({
     <a className={cn(ctaLinkVariants({ variant, size }), className)} {...props}>
       {children}
     </a>
+  );
+}
+
+/** The same call to action for an in-page action rather than a link. */
+export function CtaButton({
+  className,
+  variant,
+  size,
+  children,
+  ...props
+}: ComponentProps<"button"> & VariantProps<typeof ctaLinkVariants>) {
+  return (
+    <button
+      type="button"
+      className={cn(
+        ctaLinkVariants({ variant, size }),
+        "cursor-pointer",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </button>
   );
 }

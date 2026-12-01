@@ -18,6 +18,9 @@ export const amtech: TExperience = {
     end: new Date("2021-05-31"),
   },
   icon: "/amtech.png",
+  // A short 2021 internship in embedded Python, no longer relevant to the
+  // .NET profile the one-page PDF puts forward.
+  showInPdf: false,
   description:
     "J'ai travaillé sur le développement d'un système embarqué destiné à l'inspection d'environnements contrôlés dans le secteur nucléaire. Mon travail consistait à concevoir et programmer une caméra d'inspection intégrant des protocoles de communication spécifiques pour interagir avec des équipements industriels. Ce projet m'a apporté une expérience précieuse dans le domaine des systèmes embarqués et de la communication entre machines.",
   tasks: [

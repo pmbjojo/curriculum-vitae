@@ -19,7 +19,7 @@ const yearsOfExperience = intervalToDuration({
 }).years;
 
 const data: TResume = {
-  title: "Développeur Full Stack",
+  title: "Développeur Full Stack .NET",
   birthday: new Date("2001-04-20"),
   firstName: "Joshua",
   lastName: "Jourdam",
@@ -41,15 +41,14 @@ const data: TResume = {
     country: "France",
   },
   drivingLicense: "B",
-  keywords: ["TypeScript", "React", ".NET", "Linux"],
+  keywords: [".NET / C#", "Blazor", "Docker", "TypeScript"],
   skills,
   softSkills,
   projects,
   experience,
   education,
   languages,
-  summary:
-    "Ingénieur logiciel avec **3 ans d'expérience**, j'ai conçu et fait évoluer des outils embarqués en **C++** et **React** dédiés à la supervision et à la configuration d'automates déployés dans les postes électriques français. J'ai également créé et modernisé des applications métiers en **.NET** et **Blazor**, dans un environnement international et **agile**.",
+  summary: `Ingénieur logiciel avec **${yearsOfExperience} ans d'expérience**, je conçois des applications métiers en **C#** / **.NET** et **Blazor**. Chez **Qstomize** (groupe Renault), je développe le système critique d'homologation des véhicules et j'ai conteneurisé l'infrastructure avec **Docker**. Auparavant, j'ai développé des outils embarqués en **C++** et **React** pour la supervision d'automates des postes électriques français.`,
   hobbies: [
     "Curiosité technologique",
     "Sports loisirs",

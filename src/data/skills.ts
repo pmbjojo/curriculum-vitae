@@ -3,12 +3,15 @@ import type { TSkill, TSoftSkill } from "@/schemas/skill";
 export const skills: TSkill[] = [
   {
     domain: "Langages",
-    items: ["TypeScript", "C#", "Java", "Kotlin", "C++", "Python"],
+    items: ["C#", "TypeScript", "Java", "Kotlin", "C++", "Python"],
   },
-  { domain: "Frameworks", items: [".NET", "React", "Node.js", "Next.js"] },
+  {
+    domain: "Frameworks",
+    items: [".NET", "Blazor", "React", "Node.js", "Next.js"],
+  },
   {
     domain: "Infrastructure",
-    items: ["Linux", "Azure", "Terraform", "Docker", "Ansible"],
+    items: ["Docker", "GitLab CI", "Linux", "Azure", "Terraform", "Ansible"],
   },
   { domain: "Base de données", items: ["PostgreSQL", "Oracle", "SQLite"] },
   { domain: "Gestion de versions", items: ["Git", "SVN"] },

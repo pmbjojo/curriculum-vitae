@@ -33,7 +33,7 @@ export function Header({ color }: { color?: string }) {
   return (
     <div
       style={style}
-      className="flex items-center justify-between bg-(--header-bg) px-6 py-5 text-white"
+      className="flex items-center justify-between gap-4 bg-(--header-bg) px-6 py-5 text-white"
     >
       <div className="flex items-center gap-3">
         <Image
@@ -43,7 +43,7 @@ export function Header({ color }: { color?: string }) {
         />
         <PersonalDetails />
       </div>
-      <div className="text-3xl font-bold">{resume.title}</div>
+      <div className="text-2xl font-bold">{resume.title}</div>
       <Informations />
     </div>
   );
