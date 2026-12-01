@@ -18,9 +18,10 @@ export function CurriculumVitae() {
         <Summary />
         <Experience />
         <Education />
-        <div className="flex gap-3">
-          <Skills />
-          <Projects className="grow" />
+        {/* 3:2 so the two-column skills and the projects end level. */}
+        <div className="grid grid-cols-5 gap-3">
+          <Skills className="col-span-3" />
+          <Projects className="col-span-2" />
         </div>
         <div className="flex gap-3">
           <Languages />

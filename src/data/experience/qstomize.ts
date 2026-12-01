@@ -18,19 +18,25 @@ export const qstomize: TExperience = {
   },
   icon: "/qstomize.jpg",
   // The current job and the core of the .NET profile: it gets the most room.
-  pdfBullets: 5,
+  // Skills are interleaved across tasks, so 9 bullets show 4 ECOC,
+  // 4 infrastructure and the migration's single bullet.
+  pdfBullets: 9,
   description: `
     Qstomize est une filiale du groupe Renault spécialisée dans la personnalisation de véhicules, à destination des particuliers comme des entreprises.
-    Dans ce contexte, j'ai contribué à la transformation de l'infrastructure applicative en mettant en place un écosystème conteneurisé et automatisé.
-    J'ai travaillé principalement sur le développement du système automatisé d'homologation des véhicules.
+    Dans ce contexte, j'ai engagé la conteneurisation des applications et mis en place l'intégration continue.
+    J'ai travaillé principalement sur le développement de l'application ECOC, qui automatise les certificats de conformité européens des véhicules.
+    Je prépare désormais la migration du système d'information vers le cloud Renault (GCP), prévue en 2027.
+    Je suis également cyber champion de Qstomize : relais du réseau d'échange cyber du groupe Renault, je pilote le plan cyber 2027 de l'entreprise.
   `,
   tasks: [
     {
-      title: "Système d'homologation des véhicules",
+      title: "Automatisation des certificats de conformité européens (ECOC)",
       description: `
     Conception et développement d'un système métier critique dédié à la gestion des processus d'homologation et de conformité des véhicules modifiés.
 
     La plateforme centralise l'ensemble du cycle d'homologation : collecte des données techniques, validation des modifications, génération automatique des documents réglementaires (certificats de conformité, attestations), et suivi des dossiers à l'échelle européenne.
+
+    Les données d'homologation sont transmises via le réseau européen EUCARIS sous forme de fichiers IVI (Initial Vehicle Information) au format XML, signés électroniquement par l'application.
 
     Une attention particulière a été portée à la résilience et à la fiabilité du système, afin de garantir une haute disponibilité et une traçabilité complète des opérations dans un contexte industriel et réglementaire exigeant.
 
@@ -41,7 +47,7 @@ export const qstomize: TExperience = {
         "Conception de l'architecture applicative (vertical slices)",
         "Développement full stack (backend et interface utilisateur)",
         "Modélisation des processus métier d'homologation",
-        "Mise en place de workflows distribués et résilients",
+        "Mise en place de workflows longue durée et résilients",
         "Contribution aux choix techniques et à l'industrialisation du projet",
       ],
       results: [
@@ -52,11 +58,10 @@ export const qstomize: TExperience = {
         "Capacité à gérer des processus complexes multi-étapes à l'échelle européenne",
       ],
       skills: [
-        "Développement d'applications web full stack en **C#** avec **.NET** et **Blazor**",
-        "Conception d'une architecture en **vertical slices** pour structurer un domaine métier complexe, chaque fonctionnalité regroupant ses couches de bout en bout",
-        "Modélisation et implémentation de workflows métier distribués avec **Temporal.io**",
+        "Développement de l'application **ECOC** d'automatisation des certificats de conformité européens en **C#** avec **.NET** et **Blazor**",
+        "Application structurée en **vertical slices**, avec workflows métier longue durée sur **Temporal.io**",
         "Automatisation de la génération de documents réglementaires (certificats, attestations) à partir de données métier",
-        "Mise en place de mécanismes de résilience (retries, gestion des erreurs, idempotence) dans des systèmes distribués",
+        "Mise en place de mécanismes de résilience (retries, gestion des erreurs, idempotence) dans les workflows",
         "Collaboration via **revues de code** et amélioration continue de la qualité logicielle",
       ],
       technologies: [
@@ -66,47 +71,81 @@ export const qstomize: TExperience = {
         "Aspire",
         "GitLab CI/CD",
         "Temporal.io",
+        "EUCARIS",
       ],
     },
     {
       title:
-        "Modernisation de l'infrastructure et mise en place de l'intégration continue",
+        "Conteneurisation, intégration continue et authentification centralisée",
       description: `
-    Conception et déploiement d'un écosystème conteneurisé basé sur Docker, accompagné de la mise en place d'un cluster Docker Swarm on-premise. 
-    Migration d'applications .NET Framework vers .NET Core afin de garantir la portabilité multi-plateforme (Linux/Windows) et faciliter leur intégration dans des environnements conteneurisés.
-    
+    Migration d'applications .NET Framework vers .NET Core afin de garantir la portabilité multi-plateforme (Linux/Windows) et permettre leur conteneurisation.
+
+    Conteneurisation des applications avec Docker : elles tournent aujourd'hui sur un nœud Docker unique. Des solutions d'orchestration (Docker Swarm, Kubernetes avec Talos) ont été étudiées, puis écartées au profit d'un passage direct sur GKE lors de la migration vers le cloud Renault.
+
     Implémentation de pipelines d'intégration continue avec GitLab pour automatiser les processus de build, test et déploiement.
-    
-    Refonte de l'architecture existante afin de remplacer des environnements Windows monolithiques (multiples applications sur une même VM, scripts exécutés en tant que services générant de nombreux processus) par une infrastructure isolée, maintenable et scalable.
+
+    Déploiement de Keycloak et généralisation du SSO aux nouvelles applications, qu'elles soient développées en interne ou qu'il s'agisse d'outils (GitLab, Portainer…), en remplacement des mécanismes d'authentification propres à chaque application legacy.
   `,
       goal: "Industrialiser les déploiements, améliorer la résilience du système d'information et réduire les contraintes liées aux environnements legacy.",
       roles: [
-        "Conception de l'architecture conteneurisée",
-        "Mise en place et administration du cluster Docker Swarm",
+        "Conteneurisation des applications",
         "Migration applicative vers .NET Core",
-        "Implémentation des pipelines CI avec GitLab",
-        "Amélioration continue de l'infrastructure et des pratiques DevOps",
+        "Pipelines CI avec GitLab",
+        "Étude de solutions d'orchestration (Docker Swarm, Kubernetes)",
+        "Mise en place de l'authentification centralisée (SSO)",
       ],
       results: [
-        "Réduction significative de la dépendance aux machines virtuelles",
         "Amélioration de la stabilité et de l'isolation des applications",
-        "Diminution des interruptions de service lors des mises à jour",
         "Standardisation des déploiements et des environnements",
-        "Meilleure observabilité et contrôle des processus applicatifs",
       ],
       skills: [
         "Migration d'applications **.NET Framework** vers **.NET Core** pour un déploiement multi-plateforme en conteneurs",
-        "Conception et administration d'un cluster **Docker Swarm** on-premise remplaçant des VM Windows monolithiques",
+        "Déploiement de **Keycloak** et généralisation du **SSO** aux nouvelles applications et outils (GitLab, Portainer…), en remplacement des authentifications propres à chaque application legacy",
+        "Conteneurisation des applications avec **Docker** et étude de solutions d'orchestration (**Docker Swarm**, **Kubernetes**)",
         "Industrialisation des déploiements avec des pipelines **CI/CD GitLab** et administration système **Linux**",
       ],
       technologies: [
         "Docker",
         "Docker Swarm",
+        "Kubernetes",
+        "Talos",
+        "Keycloak",
         "GitLab CI/CD",
         ".NET Core",
         "Linux",
         "VMware vSphere",
         "HPE SimpliVity",
+      ],
+    },
+    {
+      title: "Migration du système d'information vers le cloud Renault (GCP)",
+      description: `
+    Le cluster HPE SimpliVity hébergeant l'infrastructure de Qstomize n'étant pas renouvelé, l'ensemble du système d'information (bases de données, ERP, machines virtuelles, conteneurs Docker) migre en 2027 vers le cloud Renault sur Google Cloud Platform.
+
+    Les applications seront déployées sur GKE. À cette occasion, leur stack technique passe de .NET/Blazor à Java/Angular afin de s'aligner sur les standards Renault sans y importer de code legacy ni de dette technique.
+
+    Le projet est en phase de préparation : prise en main de la chaîne outillée du groupe Renault en vue de la migration des applications.
+  `,
+      goal: "Migrer le système d'information de Qstomize vers le cloud Renault en respectant les standards du groupe, sans reporter la dette technique existante.",
+      roles: [
+        "Préparation de la migration des applications",
+        "Prise en main de l'outillage Renault",
+      ],
+      results: [],
+      skills: [
+        "Préparation de la migration des applications et de l'infrastructure on-premise vers le cloud Renault (**GCP**)",
+      ],
+      technologies: [
+        "GCP",
+        "GKE",
+        "GitLab",
+        "Artifactory",
+        "Wiz",
+        "Okta (SSO/OIDC)",
+        "HashiCorp Vault",
+        "SonarQube",
+        "Dependency-Track",
+        "Apigee",
       ],
     },
   ],

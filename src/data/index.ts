@@ -48,7 +48,7 @@ const data: TResume = {
   experience,
   education,
   languages,
-  summary: `Ingénieur logiciel avec **${yearsOfExperience} ans d'expérience**, je conçois des applications métiers en **C#** / **.NET** et **Blazor**. Chez **Qstomize** (groupe Renault), je développe le système critique d'homologation des véhicules et j'ai conteneurisé l'infrastructure avec **Docker**. Auparavant, j'ai développé des outils embarqués en **C++** et **React** pour la supervision d'automates des postes électriques français.`,
+  summary: `Ingénieur logiciel avec **${yearsOfExperience} ans d'expérience**, je conçois des applications métiers en **C#** / **.NET** et **Blazor**. Chez **Qstomize** (groupe Renault), je développe le système critique d'homologation des véhicules et j'ai engagé la conteneurisation des applications avec **Docker**. Auparavant, j'ai développé des outils embarqués en **C++** et **React** pour la supervision d'automates des postes électriques français.`,
   hobbies: [
     "Curiosité technologique",
     "Sports loisirs",
