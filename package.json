@@ -9,6 +9,7 @@
     "lint": "oxlint --fix",
     "format": "oxfmt",
     "check": "oxlint && oxfmt --check && tsc --noEmit",
+    "test": "bun test",
     "pdf": "bun run ./src/lib/generatePdf.tsx",
     "shadcn:add": "bun x --bun shadcn@latest add",
     "shadcn:override": "bun x --bun shadcn@latest add accordion badge button card carousel popover table tabs tooltip --overwrite --yes"
@@ -36,6 +37,7 @@
   "devDependencies": {
     "@shadcn/lint": "^0.2.5",
     "@tailwindcss/postcss": "^4.3.5",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
