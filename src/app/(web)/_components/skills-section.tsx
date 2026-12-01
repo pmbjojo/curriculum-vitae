@@ -32,43 +32,44 @@ export const skills: Skill[] = [
 export default function SkillsSection() {
   return (
     <section className="flex flex-col items-center gap-10 px-4">
-      <Carousel
-        className="container px-4"
-        opts={{
-          loop: true,
-        }}
-        plugins={[
-          Autoplay({
-            delay: 5000,
-          }),
-        ]}
-      >
-        <CarouselContent className="pb-1">
-          {skills.map((skill) => (
-            <CarouselItem
-              key={skill}
-              className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
-            >
-              <Link
-                href={SkillMeta[skill].url ?? ""}
-                target="_blank"
-                rel="noopener noreferrer"
+      <div className="container px-4">
+        <Carousel
+          opts={{
+            loop: true,
+          }}
+          plugins={[
+            Autoplay({
+              delay: 5000,
+            }),
+          ]}
+        >
+          <CarouselContent className="pb-1">
+            {skills.map((skill) => (
+              <CarouselItem
+                key={skill}
+                className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
               >
-                <Card className="shadow-none select-none hover:shadow-sm">
-                  <CardContent className="flex flex-col items-center justify-center gap-3">
-                    <Image
-                      src={SkillMeta[skill].icon}
-                      alt={skill}
-                      className="size-16"
-                    />
-                    <h4 className="text-center font-medium">{skill}</h4>
-                  </CardContent>
-                </Card>
-              </Link>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-      </Carousel>
+                <Link
+                  href={SkillMeta[skill].url ?? ""}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Card className="shadow-none select-none hover:shadow-sm">
+                    <CardContent className="items-center justify-center">
+                      <Image
+                        src={SkillMeta[skill].icon}
+                        alt={skill}
+                        className="size-16"
+                      />
+                      <h4 className="text-center font-medium">{skill}</h4>
+                    </CardContent>
+                  </Card>
+                </Link>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </div>
       <div className="grid h-full grid-cols-2 gap-5 lg:grid-cols-4">
         {resume.softSkills.map((s) => {
           const Icon = SoftSkillMeta[s.name].icon;

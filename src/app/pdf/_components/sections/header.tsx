@@ -3,7 +3,7 @@ import { differenceInYears } from "date-fns";
 import { Car, Globe, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType, CSSProperties, ReactNode } from "react";
 import { FiLinkedin } from "react-icons/fi";
 import { resume } from "@/data";
 import Profile from "@/public/profile.jpg";
@@ -20,7 +20,7 @@ export function Meta({
   return (
     <div className={cn("flex items-center gap-1", className)}>
       <div className="text-xs">{children}</div>
-      <Icon className="size-4 bg-[#80a5d8] rounded-xs p-0.5 stroke-black" />
+      <Icon className="size-4 bg-cv-accent rounded-xs p-0.5 stroke-black" />
     </div>
   );
 }
@@ -28,8 +28,8 @@ export function Meta({
 export function Header({ color }: { color?: string }) {
   return (
     <div
-      style={{ backgroundColor: color }}
-      className={`flex justify-between p-6 items-center text-white`}
+      style={{ "--header-bg": color } as CSSProperties}
+      className="flex items-center justify-between bg-(--header-bg) p-6 text-white"
     >
       <div className="flex items-center gap-3">
         <Image
@@ -48,11 +48,11 @@ export function Header({ color }: { color?: string }) {
 async function PersonalDetails() {
   return (
     <div className="flex flex-col">
-      <span className="text-[1.5rem] font-bold ligne leading-tight">
+      <span className="text-2xl font-bold leading-tight">
         {resume.firstName}
       </span>
-      <span className="text-[1.25rem] leading-tight">{resume.lastName}</span>
-      <span className="text-[0.825rem] font-light leading-tight">
+      <span className="text-xl leading-tight">{resume.lastName}</span>
+      <span className="text-cv-sm font-light leading-tight">
         {differenceInYears(new Date(), new Date(resume.birthday))} ans
       </span>
     </div>

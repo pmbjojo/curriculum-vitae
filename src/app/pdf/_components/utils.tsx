@@ -13,7 +13,7 @@ export function Institution({ url, name }: { url: string; name: string }) {
 }
 
 export function Description({ children }: { children: ReactNode }) {
-  return <div className="text-[0.7rem] text-gray-800 italic">{children}</div>;
+  return <div className="text-cv-xs text-cv-muted italic">{children}</div>;
 }
 
 export function Address({ address }: { address: TAddress }) {
