@@ -11,7 +11,7 @@ export function Section({
 }) {
   return (
     <section className={className}>
-      <h2 className="text-xl border-b mb-1 font-bold border-neutral-300">
+      <h2 className="mb-1 border-b border-cv-border text-xl font-bold">
         {title}
       </h2>
       {children}

@@ -1,4 +1,5 @@
 import { resume } from "@/data";
+
 import { Section } from "../section";
 
 export function Languages() {
@@ -8,7 +9,7 @@ export function Languages() {
         <tbody>
           {resume.languages.map((l) => (
             <tr key={l.name}>
-              <td className="font-bold pr-3">{l.name}</td>
+              <td className="pr-3 font-bold">{l.name}</td>
               <td>{l.level}</td>
             </tr>
           ))}

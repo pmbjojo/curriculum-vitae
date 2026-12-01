@@ -1,0 +1,81 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "nextjs", "jsx-a11y"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "jsPlugins": ["@shadcn/lint"],
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "shadcn/no-restyle": [
+      "error",
+      {
+        "allow": ["layout"],
+        "contracts": [
+          {
+            "pattern": "^Card$",
+            "allow": ["layout", "spacing", "effects"]
+          },
+          {
+            "pattern": "^CardContent$",
+            "allow": ["layout", "spacing"]
+          },
+          {
+            "pattern": "^CarouselContent$",
+            "allow": ["layout", "pb-1"]
+          },
+          {
+            "pattern": "^Button$",
+            "allow": ["layout", "rounded-full"]
+          },
+          {
+            "pattern": "^AccordionTrigger$",
+            "allow": ["layout", "font-bold"]
+          },
+          {
+            "pattern": "^Table$",
+            "allow": ["layout", "border"]
+          },
+          {
+            "pattern": "^AnimatedGridPattern$",
+            "allow": ["layout", "effects"]
+          }
+        ]
+      }
+    ],
+    "shadcn/no-raw-colors": "error",
+    "shadcn/no-arbitrary-values": [
+      "error",
+      {
+        "allow": ["layout", "transition-[color,box-shadow]", "ring-[3px]"]
+      }
+    ],
+    "shadcn/no-inline-styles": "error",
+    "shadcn/no-unknown-classes": "error",
+    "shadcn/require-static-classes": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/app/icon.tsx", "src/components/social-image.tsx"],
+      "rules": {
+        "shadcn/no-inline-styles": "off"
+      }
+    },
+    {
+      "files": ["src/components/ui/**"],
+      "rules": {
+        "shadcn/no-restyle": "off",
+        "shadcn/no-arbitrary-values": "off",
+        "shadcn/require-static-classes": "off",
+        "no-shadow": "off",
+        "react/set-state-in-effect": "off",
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "typescript/consistent-return": "off"
+      }
+    }
+  ],
+  "options": {
+    "typeAware": true
+  }
+}

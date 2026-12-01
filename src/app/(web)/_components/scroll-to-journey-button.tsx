@@ -1,11 +1,12 @@
 import { ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
+
 import { Button } from "@/components/ui/button";
 
 export function ScrollToJourneyButton({ scrollTo }: { scrollTo: () => void }) {
   return (
     <motion.div
-      className="flex justify-center m-10"
+      className="m-10 flex justify-center"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.7 }}
@@ -13,7 +14,7 @@ export function ScrollToJourneyButton({ scrollTo }: { scrollTo: () => void }) {
       <Button
         variant="ghost"
         size="lg"
-        className="rounded-full group"
+        className="group rounded-full"
         onClick={scrollTo}
       >
         <span className="mr-2">Mon Parcours</span>

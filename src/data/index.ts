@@ -1,5 +1,7 @@
 import { intervalToDuration } from "date-fns";
+
 import { SResume, type TResume } from "@/schemas";
+
 import { education } from "./education";
 import { experience } from "./experience";
 import { languages } from "./languages";
@@ -8,7 +10,9 @@ import { references } from "./references";
 import { skills, softSkills } from "./skills";
 import { socials } from "./socials";
 
-const startDate = experience.toSorted((a, b) => a.dates.start.getTime() - b.dates.start.getTime())[0].dates.start;
+const startDate = experience.toSorted(
+  (a, b) => a.dates.start.getTime() - b.dates.start.getTime(),
+)[0].dates.start;
 const yearsOfExperience = intervalToDuration({
   start: startDate,
   end: new Date(),

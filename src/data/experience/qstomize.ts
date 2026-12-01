@@ -34,7 +34,7 @@ export const qstomize: TExperience = {
 
     Le système s'appuie sur une architecture moderne orientée services, intégrant des workflows métier orchestrés pour automatiser les processus complexes et réduire les interventions manuelles.
   `,
-      goal: "Digitaliser, fiabiliser et automatiser les գործընթաց d'homologation des véhicules modifiés afin d'assurer la conformité réglementaire européenne tout en améliorant la productivité opérationnelle.",
+      goal: "Digitaliser, fiabiliser et automatiser les processus d'homologation des véhicules modifiés afin d'assurer la conformité réglementaire européenne tout en améliorant la productivité opérationnelle.",
       roles: [
         "Conception de l'architecture applicative (DDD / Clean Architecture)",
         "Développement full stack (backend et interface utilisateur)",

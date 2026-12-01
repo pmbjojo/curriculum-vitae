@@ -1,21 +1,23 @@
 "use client";
 
+import { cn } from "cn";
 import { Briefcase, FolderGit2, GraduationCap } from "lucide-react";
-import { motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import { type ReactNode, Suspense, useRef } from "react";
+
 import SkillsSection from "@/app/(web)/_components/skills-section";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 import { ModeToggle } from "@/components/web/mode-toggle";
 import ScrollToTopButton from "@/components/web/scroll-to-top";
 import { TabButton } from "@/components/web/tab-button";
-import { cn } from "@/lib/utils";
+
 import { Hero } from "./_components/hero/hero";
 import { ScrollToJourneyButton } from "./_components/scroll-to-journey-button";
 
 export default function Home({ children }: { children: ReactNode }) {
   const scrollToRef = useRef<HTMLDivElement>(null);
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div className="relative flex min-h-dvh flex-col">
         <Suspense>
           <AnimatedGridPattern
@@ -41,7 +43,7 @@ export default function Home({ children }: { children: ReactNode }) {
       <ScrollToTopButton />
       <main
         ref={scrollToRef}
-        className="bg-muted flex w-full grow flex-col gap-10 py-6 md:py-12"
+        className="flex w-full grow flex-col gap-10 bg-muted py-6 md:py-12"
       >
         <SkillsSection />
         <section className="container mx-auto px-4">
@@ -68,6 +70,6 @@ export default function Home({ children }: { children: ReactNode }) {
           {children}
         </section>
       </main>
-    </>
+    </MotionConfig>
   );
 }

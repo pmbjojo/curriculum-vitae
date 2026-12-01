@@ -1,6 +1,7 @@
 import { Briefcase, GraduationCap, MapPin } from "lucide-react";
 import { motion } from "motion/react";
 import Markdown from "react-markdown";
+
 import { HighlightCard } from "@/components/web/highlight-card";
 import { resume } from "@/data";
 

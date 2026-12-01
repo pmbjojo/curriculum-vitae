@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { useRef } from "react";
+
 import { HeroActions } from "./hero-actions";
 import { HeroDescription } from "./hero-description";
 import { HeroHighlights } from "./hero-highlights";

@@ -1,4 +1,5 @@
 import puppeteer from "puppeteer";
+
 import { fileName } from "./utils";
 
 export const generatePdf = async () => {
@@ -19,4 +20,4 @@ export const generatePdf = async () => {
   return pdf;
 };
 
-generatePdf();
+await generatePdf();

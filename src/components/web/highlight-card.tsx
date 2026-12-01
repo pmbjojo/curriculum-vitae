@@ -19,13 +19,13 @@ export function HighlightCard({
 }) {
   return (
     <motion.div
-      className="bg-card flex items-center gap-3 rounded-lg border p-4 shadow-sm transition-shadow hover:shadow-md"
+      className="flex items-center gap-3 rounded-lg border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
       transition={{ delay: 0.2 }}
     >
       <Icon className="size-6" />
       <div>
         <h3 className="text-lg font-semibold">{title}</h3>
-        <div className="text-muted-foreground text-sm">{children}</div>
+        <div className="text-sm text-muted-foreground">{children}</div>
       </div>
     </motion.div>
   );

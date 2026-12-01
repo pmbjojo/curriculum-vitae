@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { SAddress, SDates } from "./utils";
 
 export const SEducation = z.object({

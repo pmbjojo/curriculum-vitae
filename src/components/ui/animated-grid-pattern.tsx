@@ -1,8 +1,8 @@
 "use client";
 
+import { cn } from "cn";
 import { motion } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 
 interface AnimatedGridPatternProps {
   width?: number;
@@ -91,14 +91,15 @@ export function AnimatedGridPattern({
         resizeObserver.unobserve(ref);
       }
     };
-  }, [containerRef]);
+  }, []);
 
   return (
     <svg
       ref={containerRef}
+      data-slot="animated-grid-pattern"
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-0 h-full w-full fill-gray-400/30 stroke-gray-400/30",
+        "pointer-events-none absolute inset-0 h-full w-full fill-grid/30 stroke-grid/30",
         className,
       )}
       {...props}
@@ -120,7 +121,7 @@ export function AnimatedGridPattern({
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${id})`} />
-      <svg x={x} y={y} className="overflow-visible">
+      <svg x={x} y={y} className="overflow-visible" aria-hidden="true">
         {squares.map(({ pos: [x, y], id }, index) => (
           <motion.rect
             initial={{ opacity: 0 }}
@@ -132,7 +133,7 @@ export function AnimatedGridPattern({
               repeatType: "reverse",
             }}
             onAnimationComplete={() => updateSquarePosition(id)}
-            key={`${x}-${y}-${index}`}
+            key={`${id}-${x}-${y}`}
             width={width - 1}
             height={height - 1}
             x={x * width + 1}

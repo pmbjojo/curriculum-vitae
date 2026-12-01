@@ -1,10 +1,12 @@
+import { cn } from "cn";
 import { Download, FileText, Mail } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
+
 import { buttonVariants } from "@/components/ui/button";
 import { IconSpan } from "@/components/web/icon-span";
 import { resume } from "@/data";
-import { cn, fileName } from "@/lib/utils";
+import { fileName } from "@/lib/utils";
 
 export function HeroActions() {
   return (

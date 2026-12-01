@@ -40,3 +40,14 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 }
+
+/* Tokens outside the shadcn theme: the PDF print palette and the animated
+   background grid. */
+@theme inline {
+  --color-cv-accent: #80a5d8;
+  --color-cv-muted: var(--color-gray-800);
+  --color-cv-border: var(--color-neutral-300);
+  --color-grid: var(--color-gray-400);
+  --text-cv-xs: 0.7rem;
+  --text-cv-sm: 0.825rem;
+}

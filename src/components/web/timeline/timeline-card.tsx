@@ -1,6 +1,7 @@
+import { cn } from "cn";
 import { motion } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "@/lib/utils";
+
 import { Anchor } from "../anchor";
 
 export function TimelineCard({
@@ -17,7 +18,7 @@ export function TimelineCard({
   return (
     <motion.div
       className={cn(
-        "bg-card relative rounded-lg border p-5 shadow-sm transition-shadow hover:shadow-md",
+        "relative rounded-lg border bg-card p-5 shadow-sm transition-shadow hover:shadow-md",
         className,
       )}
       initial={{ opacity: 0, x: -50 }}
@@ -52,7 +53,7 @@ export function TimelineDot({
   return (
     <motion.div
       className={cn(
-        "border-background bg-primary absolute top-1/2 -left-[35px] size-5 -translate-y-1/2 rounded-full border-4",
+        "absolute top-1/2 -left-[35px] size-5 -translate-y-1/2 rounded-full border-4 border-background bg-primary",
         className,
       )}
       initial={{ scale: 0 }}
@@ -97,7 +98,7 @@ export function HeaderDescription({
   return (
     <div
       className={cn(
-        "text-muted-foreground flex flex-row flex-wrap gap-x-3 gap-y-1 text-sm md:items-center",
+        "flex flex-row flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground md:items-center",
         className,
       )}
       {...props}
@@ -114,7 +115,7 @@ export function HeaderAction({
 }: ComponentProps<"div">) {
   return (
     <div
-      className={cn("text-muted-foreground flex gap-3", className)}
+      className={cn("flex gap-3 text-muted-foreground", className)}
       {...props}
     >
       {children}

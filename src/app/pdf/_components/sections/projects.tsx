@@ -1,4 +1,5 @@
 import { resume } from "@/data";
+
 import { Section } from "../section";
 import { Description } from "../utils";
 

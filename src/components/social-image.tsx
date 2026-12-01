@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { ImageResponse } from "next/og";
+
 import { resume } from "@/data";
 
 export const alt = "Curriculum Vitae";
@@ -47,7 +48,6 @@ export default function Image() {
             border: "4px solid #0070f3",
           }}
         >
-          {/** biome-ignore lint/performance/noImgElement: Cannot use next/image in ImageResponse */}
           <img
             src={`https://joshua-jourdam.vercel.app/profile.jpg`}
             alt="Profile"
