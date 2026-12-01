@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: env.BASE_URL,
+    sitemap: `${env.BASE_URL}/sitemap.xml`,
   };
 }

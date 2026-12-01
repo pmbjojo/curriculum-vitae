@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// `bun run pdf` prints /pdf with puppeteer, so the print layout must fit too.
+// `bun run pdf` prints /pdf with Playwright, so the print layout must fit too.
 for (const media of ["screen", "print"] as const) {
   test(`the CV fits on one A4 page without clipping (${media})`, async ({
     page,
