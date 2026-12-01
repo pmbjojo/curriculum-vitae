@@ -30,7 +30,7 @@ export function EducationHeader({ education }: { education: TEducation }) {
             src={education.icon}
             alt={education.address.institution}
           />
-          <h3 className="text-sm font-bold tracking-tighter">
+          <h3 className="text-cv-sm font-bold tracking-tight">
             {education.degree}
             {education.options && `, option ${education.options.join(", ")}`}
           </h3>
