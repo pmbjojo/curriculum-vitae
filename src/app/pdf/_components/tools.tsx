@@ -1,30 +1,22 @@
 "use client";
 
-import { cn } from "cn";
 import { Download, Printer } from "lucide-react";
-import Link from "next/link";
 
-import { buttonVariants } from "@/components/ui/button";
+import { CtaButton, CtaLink } from "@/components/web/cta-link";
 import { fileName } from "@/lib/utils";
 
+/** The toolbar above the A4 sheet, left out when the page is printed. */
 export function Tools() {
   return (
-    <div className="fixed right-5 bottom-5 flex flex-col gap-3 sm:flex-row print:hidden">
-      <Link
-        href={`/${fileName}`}
-        className={cn(buttonVariants({ className: "size-9 sm:size-auto" }))}
-      >
-        <Printer />
-        <span className="hidden sm:block">Imprimer</span>
-      </Link>
-      <a
-        href={`/${fileName}`}
-        download
-        className={cn(buttonVariants({ className: "size-9 sm:size-auto" }))}
-      >
-        <Download />
-        <span className="hidden sm:block">Télécharger</span>
-      </a>
+    <div className="flex justify-start gap-3 px-4 pt-6 md:justify-end md:px-0 print:hidden">
+      <CtaButton variant="outline" onClick={() => window.print()}>
+        <Printer className="size-4" />
+        Imprimer
+      </CtaButton>
+      <CtaLink href={`/${fileName}`} download={fileName}>
+        <Download className="size-4" />
+        Télécharger
+      </CtaLink>
     </div>
   );
 }

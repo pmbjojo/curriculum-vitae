@@ -12,8 +12,11 @@ export const metadata: Metadata = {
 export default function PdfPage() {
   return (
     <div className="flex bg-accent">
-      <Tools />
-      <CurriculumVitae />
+      {/* As wide as the A4 sheet, so the toolbar lines up with its edge. */}
+      <div className="mx-auto flex w-fit flex-col print:mx-0 print:w-full">
+        <Tools />
+        <CurriculumVitae />
+      </div>
     </div>
   );
 }
