@@ -1,7 +1,7 @@
 import { defineJob, defineTask } from "@/schemas/experience";
 
 export const qstomize = defineJob({
-  title: "Développeur logiciel",
+  title: "Ingénieur logiciel",
   department: "Systèmes d'Information",
   contract: "Prestation",
   website: "https://professionnels.renault.fr/qstomize.html",
@@ -21,6 +21,7 @@ export const qstomize = defineJob({
   description: `
     Qstomize est une filiale du groupe Renault spécialisée dans la personnalisation de véhicules, à destination des particuliers comme des entreprises.
     Dans ce contexte, j'ai engagé la conteneurisation des applications et mis en place l'intégration continue.
+    J'y suis référent technique de l'équipe de développement.
     J'ai travaillé principalement sur le développement de l'application ECOC, qui automatise les certificats de conformité européens des véhicules.
     Je prépare désormais la migration du système d'information vers le cloud Renault (GCP), prévue en 2027.
     Je suis également cyber champion de Qstomize : relais du réseau d'échange cyber du groupe Renault, je pilote le plan cyber 2027 de l'entreprise.
@@ -56,24 +57,12 @@ export const qstomize = defineJob({
       ],
       skills: [
         {
-          text: "Développement de l'application **ECOC** d'automatisation des certificats de conformité européens en **C#** avec **.NET** et **Blazor**",
+          text: "Développement en **C#**/**.NET** et **Blazor** de l'application **ECOC**, qui génère les certificats de conformité européens de l'ensemble des véhicules modifiés par Qstomize (groupe Renault) et transmet les données d'homologation signées au réseau **EUCARIS**",
           show: ["pdf"],
         },
         {
-          text: "Application structurée en **vertical slices**, avec workflows métier longue durée sur **Temporal.io**",
+          text: "Orchestration des processus d'homologation en workflows longue durée sur **Temporal.io** (reprises automatiques, gestion des erreurs, idempotence)",
           show: ["pdf"],
-        },
-        {
-          text: "Automatisation de la génération de documents réglementaires (certificats, attestations) à partir de données métier",
-          show: ["pdf"],
-        },
-        {
-          text: "Mise en place de mécanismes de résilience (retries, gestion des erreurs, idempotence) dans les workflows",
-          show: ["pdf"],
-        },
-        {
-          text: "Collaboration via **revues de code** et amélioration continue de la qualité logicielle",
-          show: [],
         },
       ],
       technologies: [
@@ -85,6 +74,60 @@ export const qstomize = defineJob({
         "Temporal.io",
         "EUCARIS",
       ],
+      show: ["web", "pdf"],
+    }),
+    defineTask({
+      title: "Référent technique de l'équipe de développement",
+      description: `
+    Référent technique d'une équipe de quatre développeurs, dont un alternant. Je porte les choix d'architecture et la stack .NET Core des applications, je relis le code de l'équipe et je rédige la documentation technique.
+
+    J'ai accompagné la montée en compétence sur .NET Core et la conteneurisation d'un alternant et d'un développeur venant de NestJS/TypeScript.
+
+    Je conseille également les responsables de domaine IT de Qstomize sur les sujets techniques.
+  `,
+      goal: "Donner à l'équipe une base technique commune et la rendre autonome sur la stack .NET Core.",
+      roles: [
+        "Choix d'architecture et de stack",
+        "Revues de code",
+        "Rédaction de documentation technique",
+        "Onboarding et accompagnement des développeurs",
+        "Conseil technique auprès des responsables de domaine IT",
+      ],
+      results: [
+        "Alternant et développeur issu de NestJS opérationnels sur .NET Core",
+      ],
+      skills: [
+        {
+          text: "Référent technique d'une équipe de quatre développeurs : choix de l'architecture et de la stack **.NET Core**, revues de code, documentation et montée en compétence de l'équipe",
+          show: ["pdf"],
+        },
+      ],
+      technologies: [".NET Core", "Docker"],
+      show: ["web", "pdf"],
+    }),
+    defineTask({
+      title: "Adoption des agents IA dans l'équipe de développement",
+      description: `
+    À mon initiative, l'équipe de développement utilise GitHub Copilot (licence Business du groupe Renault) en mode agent, dans VS Code ou en ligne de commande sous WSL.
+
+    Nous versionnons dans les dépôts Qstomize des fichiers d'instructions (AGENTS.md, copilot-instructions.md) et des skills partagées, pour que l'agent connaisse les conventions de chaque projet et que toute l'équipe en profite.
+
+    Mon flux de travail s'appuie sur les skills de Matt Pocock : grill-me pour cadrer le besoin, to-spec pour rédiger la spécification, to-tickets pour la découper en tickets, puis implémentation par l'agent, revue avec code-review et ma propre relecture avant la merge request.
+  `,
+      goal: "Gagner en productivité avec l'IA tout en gardant la maîtrise du code produit.",
+      roles: [
+        "Proposition et adoption de GitHub Copilot dans l'équipe",
+        "Rédaction des fichiers d'instructions et des skills partagées",
+        "Mise en place d'un flux de travail avec agent",
+      ],
+      results: [],
+      skills: [
+        {
+          text: "Adoption de **GitHub Copilot** dans l'équipe : fichiers d'instructions et skills partagées dans les dépôts, flux de travail avec agent, de la spécification à la revue de code",
+          show: ["pdf"],
+        },
+      ],
+      technologies: ["GitHub Copilot", "VS Code", "WSL"],
       show: ["web", "pdf"],
     }),
     defineTask({
@@ -114,7 +157,7 @@ export const qstomize = defineJob({
       skills: [
         {
           text: "Migration d'applications **.NET Framework** vers **.NET Core** pour un déploiement multi-plateforme en conteneurs",
-          show: ["pdf"],
+          show: [],
         },
         {
           text: "Déploiement de **Keycloak** et généralisation du **SSO** aux nouvelles applications et outils (GitLab, Portainer…), en remplacement des authentifications propres à chaque application legacy",
