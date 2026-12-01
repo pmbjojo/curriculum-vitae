@@ -19,7 +19,8 @@ export function LinkButton({
       className={cn(
         buttonVariants({
           variant: "link",
-          className: "text-inherit p-0 h-auto",
+          className:
+            "h-auto p-0 text-inherit underline decoration-brand-ink underline-offset-4",
         }),
       )}
     >

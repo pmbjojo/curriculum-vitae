@@ -11,12 +11,7 @@ export function ScrollToJourneyButton({ scrollTo }: { scrollTo: () => void }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.7 }}
     >
-      <Button
-        variant="ghost"
-        size="lg"
-        className="group rounded-full"
-        onClick={scrollTo}
-      >
+      <Button variant="ghost" size="lg" className="group" onClick={scrollTo}>
         <span className="mr-2">Mon Parcours</span>
         <ChevronRight className="h-4 w-4 transition-transform group-hover:rotate-90" />
       </Button>

@@ -6,7 +6,7 @@ import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/components/web/theme-provider";
 import { resume } from "@/data";
 import { env } from "@/lib/env";
-import { geistMono, geistSans, roboto } from "@/styles/fonts";
+import { plexMono, plexSans } from "@/styles/fonts";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -41,16 +41,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr-FR" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html
+      lang="fr-FR"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${plexSans.variable} ${plexMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${roboto.variable} flex h-dvh flex-col antialiased`}
-      >
+      <body className="flex h-dvh flex-col antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

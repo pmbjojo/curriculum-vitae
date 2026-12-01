@@ -54,7 +54,7 @@ export function Period({ children }: { children: string }) {
   return (
     <div className="flex items-center gap-1">
       <Calendar className="size-4" />
-      <span>{children}</span>
+      <span className="font-mono">{children}</span>
     </div>
   );
 }

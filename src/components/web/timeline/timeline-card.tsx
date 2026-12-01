@@ -18,7 +18,7 @@ export function TimelineCard({
   return (
     <motion.div
       className={cn(
-        "relative rounded-lg border bg-card p-5 shadow-sm transition-shadow hover:shadow-md",
+        "relative border bg-card p-5 transition-colors hover:border-foreground/40",
         className,
       )}
       initial={{ opacity: 0, x: -50 }}
@@ -53,7 +53,7 @@ export function TimelineDot({
   return (
     <motion.div
       className={cn(
-        "absolute top-1/2 -left-[35px] size-5 -translate-y-1/2 rounded-full border-4 border-background bg-primary",
+        "absolute top-1/2 -left-[35px] size-5 -translate-y-1/2 border-4 border-muted bg-primary",
         className,
       )}
       initial={{ scale: 0 }}

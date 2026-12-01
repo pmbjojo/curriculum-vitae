@@ -12,7 +12,7 @@ export function A4({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="a4"
       className={cn(
-        "mx-auto box-border flex h-[297mm] w-[210mm] flex-shrink-0 flex-col overflow-hidden bg-white text-black md:my-10 md:rounded-md md:shadow-2xl print:mx-0 print:my-0 print:w-screen print:rounded-none print:p-4 print:shadow-none",
+        "mx-auto box-border flex h-[297mm] w-[210mm] flex-shrink-0 flex-col overflow-hidden bg-white text-black md:my-10 md:shadow-2xl print:mx-0 print:my-0 print:w-screen print:p-4 print:shadow-none",
         className,
       )}
       {...props}

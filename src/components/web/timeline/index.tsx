@@ -11,7 +11,7 @@ export function Timeline({
   return (
     <div
       className={cn(
-        "relative flex flex-col gap-5 border-0 pl-0 sm:ml-2.5 sm:border-l-2 sm:border-primary/20 sm:pl-6",
+        "relative flex flex-col gap-5 border-0 pl-0 sm:ml-2.5 sm:border-l-2 sm:border-border sm:pl-6",
         className,
       )}
       {...props}

@@ -14,28 +14,12 @@
         "allow": ["layout"],
         "contracts": [
           {
-            "pattern": "^Card$",
-            "allow": ["layout", "spacing", "effects"]
-          },
-          {
-            "pattern": "^CardContent$",
-            "allow": ["layout", "spacing"]
-          },
-          {
-            "pattern": "^CarouselContent$",
-            "allow": ["layout", "pb-1"]
-          },
-          {
-            "pattern": "^Button$",
-            "allow": ["layout", "rounded-full"]
-          },
-          {
             "pattern": "^AccordionTrigger$",
-            "allow": ["layout", "font-bold"]
+            "allow": ["layout", "font-bold", "text-sm"]
           },
           {
-            "pattern": "^Table$",
-            "allow": ["layout", "border"]
+            "pattern": "^AccordionContent$",
+            "allow": ["layout", "text-sm"]
           },
           {
             "pattern": "^AnimatedGridPattern$",

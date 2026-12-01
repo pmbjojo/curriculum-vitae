@@ -1,23 +1,37 @@
 import { ImageResponse } from "next/og";
 
+import { resume } from "@/data";
+import { ogColors, ogFonts } from "@/lib/og";
+
 export const size = {
   width: 32,
   height: 32,
 };
 export const contentType = "image/png";
 
-export default function Icon() {
+export default async function Icon() {
+  const fonts = await ogFonts();
   return new ImageResponse(
-    // oxlint-disable-next-line nextjs/no-img-element -- next/image cannot render inside ImageResponse
-    <img
-      src={`https://joshua-jourdam.vercel.app/profile.jpg`}
-      alt="Profile"
-      style={{ objectFit: "cover", borderRadius: "25%" }}
-      width={size.width}
-      height={size.height}
-    />,
+    <div
+      style={{
+        height: "100%",
+        width: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: ogColors.signal,
+        color: ogColors.primaryForeground,
+        fontFamily: '"IBM Plex Mono"',
+        fontSize: 17,
+        letterSpacing: -1,
+      }}
+    >
+      {resume.firstName[0]}
+      {resume.lastName[0]}
+    </div>,
     {
       ...size,
+      fonts: fonts.filter((f) => f.name === "IBM Plex Mono"),
     },
   );
 }

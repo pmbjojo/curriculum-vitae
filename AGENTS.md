@@ -30,3 +30,23 @@ resulting diff: each is a design-system exception and needs a reason.
   regenerates it). Avoid editing it by hand; lint exceptions for it are in the
   `.oxlintrc.json` override rather than inline comments.
 - Merge classes with `cn` from the `cn` package.
+
+## Visual identity
+
+Swiss/engineering: IBM Plex, square shapes, pure greys, one loud orange.
+
+- **Square**: corners are square everywhere (`--radius` is 0, components
+  use the `base-lyra` style). Shapes carry no shadows; hovers darken the
+  border.
+- **Greys** have zero chroma.
+- **Orange** (`primary`, `ring`, `cv-accent`) is rare: the primary CTA's
+  edge and arrow, the focus ring, timeline markers and ruler ticks, the
+  active tab, the offset block behind the portrait (hero and social image),
+  PDF icon chips. Small orange text uses `brand-ink`; links keep the text
+  color with a `brand-ink` underline. Body text, badges and large areas stay
+  grey.
+- **Mono** (`font-mono`) marks metadata: dates, durations, technology
+  badges, `// SECTION` eyebrows. Headings, body, buttons and tabs use sans.
+- The hue lives in the `--signal*` primitives in `src/styles/theme.css`.
+  `theme.test.ts` asserts WCAG AA for the token pairs, and `src/lib/og.ts`
+  holds hex copies for `next/og`: update both with the palette.

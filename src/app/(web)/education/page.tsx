@@ -62,8 +62,10 @@ export default function EducationTab() {
             <Accordion multiple>
               {e.program && (
                 <AccordionItem value="program">
-                  <AccordionTrigger>Programme</AccordionTrigger>
-                  <AccordionContent>
+                  <AccordionTrigger className="text-sm">
+                    Programme
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm">
                     {e.program.map((p) => (
                       <div key={p.category}>
                         <span className="font-bold">{p.category} : </span>
@@ -75,8 +77,10 @@ export default function EducationTab() {
               )}
               {e.skills && (
                 <AccordionItem value="skills">
-                  <AccordionTrigger>Compétences</AccordionTrigger>
-                  <AccordionContent>
+                  <AccordionTrigger className="text-sm">
+                    Compétences
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm">
                     {e.skills.map((p) => (
                       <div key={p.title}>
                         <div className="font-bold">{p.title}</div>

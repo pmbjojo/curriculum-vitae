@@ -13,7 +13,7 @@ export function References({ className }: { className?: string }) {
           {resume.references.map((r) => (
             <Fragment key={r.name}>
               <tr>
-                <td className="pr-3 font-bold">{r.name}</td>
+                <td className="pr-3 font-bold whitespace-nowrap">{r.name}</td>
                 <td>
                   {r.position} ({r.company})
                 </td>

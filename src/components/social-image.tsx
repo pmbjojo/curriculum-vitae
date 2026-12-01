@@ -1,8 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { ImageResponse } from "next/og";
 
 import { resume } from "@/data";
+import { ogColors, ogFonts, ogProfilePhoto } from "@/lib/og";
 
 export const alt = "Curriculum Vitae";
 export const size = {
@@ -12,105 +11,100 @@ export const size = {
 
 export const contentType = "image/png";
 
-export default function Image() {
+export default async function Image() {
+  const [fonts, photo] = await Promise.all([ogFonts(), ogProfilePhoto()]);
   return new ImageResponse(
     <div
       style={{
         height: "100%",
         width: "100%",
         display: "flex",
-        flexDirection: "column",
         alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: "white",
-        fontFamily: '"Inter"',
+        gap: 64,
+        padding: "0 96px 0 80px",
+        backgroundColor: ogColors.background,
+        color: ogColors.foreground,
+        fontFamily: '"IBM Plex Sans"',
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 40,
-          marginBottom: 40,
-          width: "100%",
-          padding: "0 50px",
-        }}
-      >
+      <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
         <div
           style={{
-            display: "flex",
-            borderRadius: 128,
-            overflow: "hidden",
-            width: 200,
-            height: 200,
-            border: "4px solid #0070f3",
+            fontFamily: '"IBM Plex Mono"',
+            fontSize: 24,
+            color: ogColors.mutedForeground,
+            textTransform: "uppercase",
+            letterSpacing: 2,
           }}
         >
-          <img
-            src={`https://joshua-jourdam.vercel.app/profile.jpg`}
-            alt="Profile"
-            width={200}
-            height={200}
-            style={{ objectFit: "cover" }}
-          />
+          {"// Curriculum Vitae"}
         </div>
-
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            alignItems: "flex-start",
+            fontSize: 88,
+            fontWeight: 700,
+            lineHeight: 1,
+            letterSpacing: -2,
+            marginTop: 24,
           }}
         >
-          <h1
-            style={{
-              fontSize: 60,
-              fontWeight: "bold",
-              color: "#111",
-              margin: 0,
-              lineHeight: 1.1,
-            }}
-          >
-            {resume.firstName} {resume.lastName}
-          </h1>
-          <h2
-            style={{
-              fontSize: 36,
-              color: "#0070f3",
-              margin: 0,
-              marginTop: 8,
-            }}
-          >
-            {resume.title}
-          </h2>
+          <span>{resume.firstName}</span>
+          <span>{resume.lastName}</span>
+        </div>
+        <div style={{ fontSize: 40, marginTop: 24 }}>{resume.title}</div>
+        <div
+          style={{
+            fontFamily: '"IBM Plex Mono"',
+            fontSize: 24,
+            color: ogColors.mutedForeground,
+            marginTop: 32,
+            paddingTop: 24,
+            borderTop: `1px solid ${ogColors.border}`,
+          }}
+        >
+          {resume.keywords.join(" · ")}
         </div>
       </div>
-
+      {/* The hero's portrait: a hairline frame over an offset orange block. */}
       <div
         style={{
           display: "flex",
-          backgroundColor: "#f5f5f5",
-          padding: "20px 40px",
-          borderRadius: 16,
-          maxWidth: "80%",
+          position: "relative",
+          width: 360,
+          height: 360,
         }}
       >
-        <p
+        <div
           style={{
-            fontSize: 24,
-            color: "#333",
-            textAlign: "center",
-            margin: 0,
+            position: "absolute",
+            top: 16,
+            left: 16,
+            width: 360,
+            height: 360,
+            backgroundColor: ogColors.signal,
           }}
-        >
-          {resume.summary}
-        </p>
+        />
+        {/* oxlint-disable-next-line nextjs/no-img-element -- next/image cannot render inside ImageResponse */}
+        <img
+          src={photo}
+          alt={`Portrait de ${resume.firstName} ${resume.lastName}`}
+          width={360}
+          height={360}
+          style={{
+            position: "absolute",
+            objectFit: "cover",
+            objectPosition: "top",
+            backgroundColor: ogColors.background,
+            border: `1px solid ${ogColors.border}`,
+          }}
+        />
       </div>
     </div>,
     {
       ...size,
+      fonts: [...fonts],
     },
   );
 }
