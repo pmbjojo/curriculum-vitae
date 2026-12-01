@@ -56,7 +56,7 @@ export default function SkillsSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Card className="shadow-none select-none hover:shadow-sm">
+                  <Card className="select-none">
                     <CardContent className="items-center justify-center">
                       <Image
                         src={SkillMeta[skill].icon}

@@ -19,7 +19,7 @@ export function HighlightCard({
 }) {
   return (
     <motion.div
-      className="flex items-center gap-3 rounded-lg border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
+      className="flex items-center gap-3 border bg-card p-4 transition-colors hover:border-foreground/40"
       transition={{ delay: 0.2 }}
     >
       <Icon className="size-6" />

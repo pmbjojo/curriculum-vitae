@@ -71,11 +71,11 @@ export default function ExperienceTab() {
             <Accordion multiple>
               {e.tasks.map((t) => (
                 <AccordionItem value={t.title} key={t.title}>
-                  <AccordionTrigger className="font-bold">
+                  <AccordionTrigger className="text-sm font-bold">
                     {t.title}
                   </AccordionTrigger>
                   <AccordionContent>
-                    <Table className="border">
+                    <Table className="border text-sm">
                       <TableBody>
                         <TableRow>
                           <TableHead>Objectif</TableHead>

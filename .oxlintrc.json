@@ -26,16 +26,16 @@
             "allow": ["layout", "pb-1"]
           },
           {
-            "pattern": "^Button$",
-            "allow": ["layout", "rounded-full"]
+            "pattern": "^AccordionTrigger$",
+            "allow": ["layout", "font-bold", "text-sm"]
           },
           {
-            "pattern": "^AccordionTrigger$",
-            "allow": ["layout", "font-bold"]
+            "pattern": "^AccordionContent$",
+            "allow": ["layout", "text-sm"]
           },
           {
             "pattern": "^Table$",
-            "allow": ["layout", "border"]
+            "allow": ["layout", "border", "text-sm"]
           },
           {
             "pattern": "^AnimatedGridPattern$",

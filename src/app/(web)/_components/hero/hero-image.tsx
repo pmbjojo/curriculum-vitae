@@ -16,7 +16,7 @@ export function HeroImage() {
         stiffness: 100,
       }}
     >
-      <div className="relative aspect-square h-[280px] w-[280px] overflow-hidden rounded-full border-4 border-background shadow-xl md:h-[320px] md:w-[320px] lg:h-[400px] lg:w-[400px]">
+      <div className="relative aspect-square h-[280px] w-[280px] overflow-hidden border md:h-[320px] md:w-[320px] lg:h-[400px] lg:w-[400px]">
         <Image src={Profile} alt="Profile" className="object-cover" priority />
         <motion.div
           className="absolute inset-0 bg-primary/10 backdrop-blur-sm"

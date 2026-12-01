@@ -8,7 +8,7 @@ import { Badge, type badgeVariants } from "../ui/badge";
 export function BadgeList({
   items,
   max = 5,
-  variant = "default",
+  variant = "secondary",
   overflowVariant = "outline",
 }: {
   items: string[];
@@ -22,7 +22,7 @@ export function BadgeList({
     [items, max, showMore],
   );
   return (
-    <div className="flex flex-wrap gap-1">
+    <div className="flex flex-wrap gap-1 font-mono">
       {displayedItems.map((item) => (
         <Badge key={item} variant={variant}>
           {item}
