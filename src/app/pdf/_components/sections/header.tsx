@@ -21,7 +21,7 @@ export function Meta({
   return (
     <div className={cn("flex items-center gap-1", className)}>
       <div className="text-xs">{children}</div>
-      <Icon className="size-4 rounded-xs bg-cv-accent stroke-black p-0.5" />
+      <Icon className="size-4 bg-cv-accent stroke-black p-0.5" />
     </div>
   );
 }
@@ -33,14 +33,10 @@ export function Header({ color }: { color?: string }) {
   return (
     <div
       style={style}
-      className="flex items-center justify-between bg-(--header-bg) p-6 text-white"
+      className="flex items-center justify-between bg-(--header-bg) px-6 py-5 text-white"
     >
       <div className="flex items-center gap-3">
-        <Image
-          src={Profile}
-          alt="Profile"
-          className="size-24 rounded-xl object-cover"
-        />
+        <Image src={Profile} alt="Profile" className="size-24 object-cover" />
         <PersonalDetails />
       </div>
       <div className="text-3xl font-bold">{resume.title}</div>

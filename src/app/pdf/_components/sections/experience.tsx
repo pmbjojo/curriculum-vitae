@@ -58,7 +58,7 @@ export function ExperienceHeader({ experience }: { experience: TExperience }) {
             - {experience.title}
           </h3>
         </div>
-        <div>{displayInterval(experience.dates)}</div>
+        <div className="font-mono">{displayInterval(experience.dates)}</div>
       </div>
       <Description>
         <Address address={experience.address} />,{" "}

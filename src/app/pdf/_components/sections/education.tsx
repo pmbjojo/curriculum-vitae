@@ -35,7 +35,9 @@ export function EducationHeader({ education }: { education: TEducation }) {
             {education.options && `, option ${education.options.join(", ")}`}
           </h3>
         </div>
-        <div>{displayInterval(education.dates, "yyyy")}</div>
+        <div className="font-mono">
+          {displayInterval(education.dates, "yyyy")}
+        </div>
       </div>
       <Description>
         <Institution

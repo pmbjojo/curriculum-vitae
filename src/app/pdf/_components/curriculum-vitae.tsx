@@ -14,7 +14,7 @@ export function CurriculumVitae() {
   return (
     <A4>
       <Header color={accentColor} />
-      <div className="flex flex-col gap-2 px-6 py-3 text-xs">
+      <div className="flex flex-col gap-1.5 px-6 py-3 text-xs">
         <Summary />
         <Experience />
         <Education />
