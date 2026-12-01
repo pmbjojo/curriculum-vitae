@@ -53,7 +53,7 @@ const data: TResume = {
     { name: "Curiosité technologique", show: ["pdf"] },
     { name: "Sports loisirs", show: ["pdf"] },
     { name: "Stratégie et réflexion", show: ["pdf"] },
-    { name: "Culture geek", show: ["pdf"] },
+    { name: "Mangas/Jeux vidéo", show: ["pdf"] },
   ],
   references,
 };
