@@ -96,6 +96,7 @@ export function AnimatedGridPattern({
   return (
     <svg
       ref={containerRef}
+      data-slot="animated-grid-pattern"
       aria-hidden="true"
       className={cn(
         "pointer-events-none absolute inset-0 h-full w-full fill-grid/30 stroke-grid/30",

@@ -1,0 +1,7 @@
+/* Regions that move on their own: the random background grid and the
+   autoplaying skills carousel. Hidden rather than masked so the layout around
+   them is still compared. */
+[data-slot="animated-grid-pattern"],
+[data-slot="carousel"] {
+  visibility: hidden !important;
+}
