@@ -41,16 +41,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr-FR" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html
+      lang="fr-FR"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${plexSans.variable} ${plexMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body
-        className={`${plexSans.variable} ${plexMono.variable} flex h-dvh flex-col antialiased`}
-      >
+      <body className="flex h-dvh flex-col antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
