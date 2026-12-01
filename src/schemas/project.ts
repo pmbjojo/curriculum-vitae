@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { showOn } from "./surface";
+
 export const SProjectType = z.enum([
   "Personnel",
   "Académique",
@@ -17,7 +19,7 @@ export const SProject = z.object({
   website: z.url().optional(),
   date: z.date(),
   type: SProjectType,
-  pdf: z.boolean(),
+  show: showOn("web", "pdf"),
   content: z.any().optional(),
 });
 export type TProject = z.infer<typeof SProject>;

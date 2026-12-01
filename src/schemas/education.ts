@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { showOn } from "./surface";
 import { SAddress, SDates } from "./utils";
 
 export const SEducation = z.object({
@@ -35,6 +36,6 @@ export const SEducation = z.object({
   grade: z.string().optional(),
   options: z.array(z.string()).optional(),
   website: z.string(),
-  pdf: z.boolean(),
+  show: showOn("web", "pdf"),
 });
 export type TEducation = z.infer<typeof SEducation>;

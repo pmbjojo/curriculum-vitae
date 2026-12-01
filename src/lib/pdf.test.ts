@@ -1,37 +1,29 @@
 import { describe, expect, test } from "bun:test";
 
-import type { TExperience } from "@/schemas/experience";
+import type { TBullet, TTask } from "@/schemas/experience";
 
-import { pdfJobs, pickPdfBullets } from "./pdf";
+import { pdfBullets } from "./pdf";
 
-const task = (...skills: string[]) => ({ skills });
+type Task = Pick<TTask, "show" | "skills">;
+const bullet = (text: string, show: TBullet["show"]) => ({ text, show });
 
-describe("pdfJobs", () => {
-  test("leaves out the jobs hidden from the PDF, keeping the order", () => {
-    type Job = Pick<TExperience, "website" | "showInPdf">;
-    const current: Job = { website: "https://current.example" };
-    const hidden: Job = { website: "https://hidden.example", showInPdf: false };
-    const older: Job = { website: "https://older.example", showInPdf: true };
+describe("pdfBullets", () => {
+  test("lists the selected bullets grouped by task, in data order", () => {
+    const first: Task = {
+      show: ["web", "pdf"],
+      skills: [bullet("a1", ["pdf"]), bullet("a2", []), bullet("a3", ["pdf"])],
+    };
+    const second: Task = {
+      show: ["web", "pdf"],
+      skills: [bullet("b1", ["pdf"])],
+    };
 
-    expect(pdfJobs([current, hidden, older])).toEqual([current, older]);
-  });
-});
-
-describe("pickPdfBullets", () => {
-  test("alternates between a job's tasks so each one is represented", () => {
-    expect(
-      pickPdfBullets({
-        tasks: [task("a1", "a2", "a3"), task("b1", "b2")],
-        pdfBullets: 5,
-      }),
-    ).toEqual(["a1", "b1", "a2", "b2", "a3"]);
+    expect(pdfBullets({ tasks: [first, second] })).toEqual(["a1", "a3", "b1"]);
   });
 
-  test("shows 3 bullets when the job sets no count", () => {
-    expect(pickPdfBullets({ tasks: [task("a1", "a2", "a3", "a4")] })).toEqual([
-      "a1",
-      "a2",
-      "a3",
-    ]);
+  test("leaves out the bullets of a task kept off the PDF", () => {
+    const webOnly: Task = { show: ["web"], skills: [bullet("a1", [])] };
+
+    expect(pdfBullets({ tasks: [webOnly] })).toEqual([]);
   });
 });

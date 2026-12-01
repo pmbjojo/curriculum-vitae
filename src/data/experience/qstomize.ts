@@ -1,6 +1,6 @@
-import type { TExperience } from "@/schemas/experience";
+import { defineJob, defineTask } from "@/schemas/experience";
 
-export const qstomize: TExperience = {
+export const qstomize = defineJob({
   title: "Développeur logiciel",
   department: "Systèmes d'Information",
   contract: "Prestation",
@@ -17,10 +17,7 @@ export const qstomize: TExperience = {
     start: new Date("2025-11-03"),
   },
   icon: "/qstomize.jpg",
-  // The current job and the core of the .NET profile: it gets the most room.
-  // Skills are interleaved across tasks, so 9 bullets show 4 ECOC,
-  // 4 infrastructure and the migration's single bullet.
-  pdfBullets: 9,
+  show: ["web", "pdf"],
   description: `
     Qstomize est une filiale du groupe Renault spécialisée dans la personnalisation de véhicules, à destination des particuliers comme des entreprises.
     Dans ce contexte, j'ai engagé la conteneurisation des applications et mis en place l'intégration continue.
@@ -29,7 +26,7 @@ export const qstomize: TExperience = {
     Je suis également cyber champion de Qstomize : relais du réseau d'échange cyber du groupe Renault, je pilote le plan cyber 2027 de l'entreprise.
   `,
   tasks: [
-    {
+    defineTask({
       title: "Automatisation des certificats de conformité européens (ECOC)",
       description: `
     Conception et développement d'un système métier critique dédié à la gestion des processus d'homologation et de conformité des véhicules modifiés.
@@ -58,11 +55,26 @@ export const qstomize: TExperience = {
         "Capacité à gérer des processus complexes multi-étapes à l'échelle européenne",
       ],
       skills: [
-        "Développement de l'application **ECOC** d'automatisation des certificats de conformité européens en **C#** avec **.NET** et **Blazor**",
-        "Application structurée en **vertical slices**, avec workflows métier longue durée sur **Temporal.io**",
-        "Automatisation de la génération de documents réglementaires (certificats, attestations) à partir de données métier",
-        "Mise en place de mécanismes de résilience (retries, gestion des erreurs, idempotence) dans les workflows",
-        "Collaboration via **revues de code** et amélioration continue de la qualité logicielle",
+        {
+          text: "Développement de l'application **ECOC** d'automatisation des certificats de conformité européens en **C#** avec **.NET** et **Blazor**",
+          show: ["pdf"],
+        },
+        {
+          text: "Application structurée en **vertical slices**, avec workflows métier longue durée sur **Temporal.io**",
+          show: ["pdf"],
+        },
+        {
+          text: "Automatisation de la génération de documents réglementaires (certificats, attestations) à partir de données métier",
+          show: ["pdf"],
+        },
+        {
+          text: "Mise en place de mécanismes de résilience (retries, gestion des erreurs, idempotence) dans les workflows",
+          show: ["pdf"],
+        },
+        {
+          text: "Collaboration via **revues de code** et amélioration continue de la qualité logicielle",
+          show: [],
+        },
       ],
       technologies: [
         ".NET Core 10",
@@ -73,8 +85,9 @@ export const qstomize: TExperience = {
         "Temporal.io",
         "EUCARIS",
       ],
-    },
-    {
+      show: ["web", "pdf"],
+    }),
+    defineTask({
       title:
         "Conteneurisation, intégration continue et authentification centralisée",
       description: `
@@ -99,10 +112,22 @@ export const qstomize: TExperience = {
         "Standardisation des déploiements et des environnements",
       ],
       skills: [
-        "Migration d'applications **.NET Framework** vers **.NET Core** pour un déploiement multi-plateforme en conteneurs",
-        "Déploiement de **Keycloak** et généralisation du **SSO** aux nouvelles applications et outils (GitLab, Portainer…), en remplacement des authentifications propres à chaque application legacy",
-        "Conteneurisation des applications avec **Docker** et étude de solutions d'orchestration (**Docker Swarm**, **Kubernetes**)",
-        "Industrialisation des déploiements avec des pipelines **CI/CD GitLab** et administration système **Linux**",
+        {
+          text: "Migration d'applications **.NET Framework** vers **.NET Core** pour un déploiement multi-plateforme en conteneurs",
+          show: ["pdf"],
+        },
+        {
+          text: "Déploiement de **Keycloak** et généralisation du **SSO** aux nouvelles applications et outils (GitLab, Portainer…), en remplacement des authentifications propres à chaque application legacy",
+          show: ["pdf"],
+        },
+        {
+          text: "Conteneurisation des applications avec **Docker** et étude de solutions d'orchestration (**Docker Swarm**, **Kubernetes**)",
+          show: ["pdf"],
+        },
+        {
+          text: "Industrialisation des déploiements avec des pipelines **CI/CD GitLab** et administration système **Linux**",
+          show: ["pdf"],
+        },
       ],
       technologies: [
         "Docker",
@@ -116,8 +141,9 @@ export const qstomize: TExperience = {
         "VMware vSphere",
         "HPE SimpliVity",
       ],
-    },
-    {
+      show: ["web", "pdf"],
+    }),
+    defineTask({
       title: "Migration du système d'information vers le cloud Renault (GCP)",
       description: `
     Le cluster HPE SimpliVity hébergeant l'infrastructure de Qstomize n'étant pas renouvelé, l'ensemble du système d'information (bases de données, ERP, machines virtuelles, conteneurs Docker) migre en 2027 vers le cloud Renault sur Google Cloud Platform.
@@ -133,7 +159,10 @@ export const qstomize: TExperience = {
       ],
       results: [],
       skills: [
-        "Préparation de la migration des applications et de l'infrastructure on-premise vers le cloud Renault (**GCP**)",
+        {
+          text: "Préparation de la migration des applications et de l'infrastructure on-premise vers le cloud Renault (**GCP**)",
+          show: ["pdf"],
+        },
       ],
       technologies: [
         "GCP",
@@ -147,8 +176,9 @@ export const qstomize: TExperience = {
         "Dependency-Track",
         "Apigee",
       ],
-    },
+      show: ["web", "pdf"],
+    }),
   ],
   technologies: [".NET Core", "Blazor", "Docker", "GitLab"],
   methodologies: ["Agile", "Vertical Slice Architecture"],
-};
+});

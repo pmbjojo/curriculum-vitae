@@ -1,4 +1,5 @@
 import { resume } from "@/data";
+import { shownOn } from "@/lib/surface";
 
 const pad = (n: number, width: number) => String(n).padStart(width, "0");
 
@@ -8,12 +9,13 @@ const pad = (n: number, width: number) => String(n).padStart(width, "0");
  * and index orange.
  */
 export function SoftSkills() {
-  const step = 100 / resume.softSkills.length;
+  const softSkills = shownOn(resume.softSkills, "web");
+  const step = 100 / softSkills.length;
   return (
     <div>
       <div className="hidden h-2 ruler-graduations lg:block" />
       <ol className="grid border-l-2 border-foreground lg:grid-cols-4 lg:border-t-2 lg:border-l-0">
-        {resume.softSkills.map((s, i) => (
+        {softSkills.map((s, i) => (
           <li
             key={s.name}
             className="group relative py-6 pl-6 lg:pt-8 lg:pr-8 lg:pl-0"

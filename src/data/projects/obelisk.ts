@@ -9,5 +9,5 @@ export const obelisk: TProject = {
   technologies: ["Docker", "Ubuntu", "Streaming"],
   type: "Personnel",
   date: new Date("2025-09-01"),
-  pdf: true,
+  show: ["web", "pdf"],
 };

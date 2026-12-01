@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 
 import { resume } from "@/data";
+import { shownOn } from "@/lib/surface";
 
 import { Section } from "../section";
 
@@ -10,7 +11,7 @@ export function References({ className }: { className?: string }) {
     <Section title="Références" className={className}>
       <table>
         <tbody>
-          {resume.references.map((r) => (
+          {shownOn(resume.references, "pdf").map((r) => (
             <Fragment key={r.name}>
               <tr>
                 <td className="pr-3 font-bold whitespace-nowrap">{r.name}</td>

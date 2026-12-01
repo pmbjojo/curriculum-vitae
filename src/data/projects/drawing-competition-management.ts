@@ -10,5 +10,5 @@ export const drawingCompetitionManagement: TProject = {
   type: "Académique",
   date: new Date("2022-01-01"),
   repository: "https://github.com/pmbjojo/drawing-competition-management",
-  pdf: false,
+  show: ["web"],
 };

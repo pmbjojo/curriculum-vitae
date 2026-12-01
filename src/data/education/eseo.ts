@@ -111,5 +111,5 @@ export const eseo: TEducation = {
       ],
     },
   ],
-  pdf: true,
+  show: ["web", "pdf"],
 };

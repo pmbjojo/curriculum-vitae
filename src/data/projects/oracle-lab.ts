@@ -10,5 +10,5 @@ export const oracleLab: TProject = {
   type: "Académique",
   date: new Date("2023-01-01"),
   repository: "https://github.com/pmbjojo/oracle-lab",
-  pdf: false,
+  show: ["web"],
 };

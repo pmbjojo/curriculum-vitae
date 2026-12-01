@@ -19,6 +19,14 @@ Run `bun run check && bun run test` and fix all errors.
 Review new theme tokens, lint contracts and `oxlint-disable` comments in the
 resulting diff: each is a design-system exception and needs a reason.
 
+## Career data
+
+`src/data/` is the complete career record (terms in `CONTEXT.md`). Never
+delete an entry to take it off a surface: set its `show` (`[]` hides it), as
+decided in `docs/adr/0001-career-record-never-deletes.md`. Declare jobs and
+their tasks with `defineJob` and `defineTask` so the types keep a child within
+its parent's surfaces.
+
 ## Design-system rules
 
 - Style with theme tokens. New colors and sizes are declared in

@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { SEducation } from "./education";
 import { SExperience } from "./experience";
+import { SHobby } from "./hobby";
 import { SLanguage } from "./language";
 import { SProject } from "./project";
 import { SReference } from "./reference";
@@ -33,7 +34,7 @@ export const SResume = z.object({
   experience: z.array(SExperience),
   education: z.array(SEducation),
   languages: z.array(SLanguage),
-  hobbies: z.array(z.string()),
+  hobbies: z.array(SHobby),
   references: z.array(SReference),
 });
 export type TResume = z.infer<typeof SResume>;

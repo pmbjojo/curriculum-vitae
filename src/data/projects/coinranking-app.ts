@@ -11,5 +11,5 @@ export const coinrankingApp: TProject = {
   type: "Académique",
   date: new Date("2023-01-01"),
   repository: "https://github.com/pmbjojo/coinranking-app",
-  pdf: false,
+  show: ["web"],
 };

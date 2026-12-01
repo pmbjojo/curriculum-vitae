@@ -1,6 +1,6 @@
-import type { TExperience } from "@/schemas/experience";
+import { defineJob, defineTask } from "@/schemas/experience";
 
-export const kropman: TExperience = {
+export const kropman = defineJob({
   title: "Développeur Full Stack",
   department: "Développement et Innovation",
   contract: "Stage international",
@@ -18,10 +18,11 @@ export const kropman: TExperience = {
     end: new Date("2024-08-31"),
   },
   icon: "/kropman.png",
+  show: ["web", "pdf"],
   description:
     "Dans une équipe de développement interne, j'ai contribué à la création et à l'amélioration d'applications métiers utilisées par les collaborateurs. Ce stage m'a non seulement permis d'approfondir mes compétences en développement d'applications fullstack en découvrant le framework .NET, mais aussi de pratiquer et d'améliorer mon anglais dans un environnement de travail international.",
   tasks: [
-    {
+    defineTask({
       title:
         "Développement d'une application de gestion et de suivi de la diffusion de documents",
       description: `L'application inclut des fonctionnalités telles que : 
@@ -46,9 +47,18 @@ export const kropman: TExperience = {
         "Utilisation de formulaires pas à pas pour guider les utilisateurs et simplifier la validation",
       ],
       skills: [
-        "Développement d'applications web internes en **C#** avec **.NET**, **Blazor** et **Entity Framework**",
-        "Intégration de l'authentification **JWT** et gestion des autorisations par rôles",
-        "**Revues de code** systématiques, pipeline **CI/CD** et déploiement d'applications .NET sur **IIS**",
+        {
+          text: "Développement d'applications web internes en **C#** avec **.NET**, **Blazor** et **Entity Framework**",
+          show: ["pdf"],
+        },
+        {
+          text: "Intégration de l'authentification **JWT** et gestion des autorisations par rôles",
+          show: ["pdf"],
+        },
+        {
+          text: "**Revues de code** systématiques, pipeline **CI/CD** et déploiement d'applications .NET sur **IIS**",
+          show: [],
+        },
       ],
       technologies: [
         "C#",
@@ -64,8 +74,9 @@ export const kropman: TExperience = {
         "Azure DevOps",
         "IIS server",
       ],
-    },
-    {
+      show: ["web", "pdf"],
+    }),
+    defineTask({
       title:
         "Refonte et modernisation d'une application de gestion des demandes de matériel existante",
       description: `L'application permet de gérer les demandes de matériel et d'en suivre l'état.
@@ -92,7 +103,10 @@ export const kropman: TExperience = {
         "Refonte de l'interface utilisateur basée sur material design",
       ],
       skills: [
-        "Migration d'une application **Razor Pages** vers **Blazor** avec refonte de la base de données métier",
+        {
+          text: "Migration d'une application **Razor Pages** vers **Blazor** avec refonte de la base de données métier",
+          show: ["pdf"],
+        },
       ],
       technologies: [
         "C#",
@@ -106,8 +120,9 @@ export const kropman: TExperience = {
         "Azure DevOps",
         "IIS server",
       ],
-    },
+      show: ["web", "pdf"],
+    }),
   ],
   technologies: ["C#", ".NET", "Blazor", "Entity Framework", "SharePoint"],
   methodologies: ["Agile", "Daily Standup", "Azure DevOps", "Git"],
-};
+});

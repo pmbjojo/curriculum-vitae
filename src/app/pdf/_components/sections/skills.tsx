@@ -1,11 +1,16 @@
 import { resume } from "@/data";
+import { shownOn } from "@/lib/surface";
 import type { TSkill } from "@/schemas/skill";
 
 import { Section } from "../section";
 
 const skills: TSkill[] = [
-  ...resume.skills,
-  { domain: "Comportementales", items: resume.softSkills.map((s) => s.name) },
+  ...shownOn(resume.skills, "pdf"),
+  {
+    domain: "Comportementales",
+    items: shownOn(resume.softSkills, "pdf").map((s) => s.name),
+    show: ["pdf"],
+  },
 ];
 
 export function Skills({ className }: { className?: string }) {

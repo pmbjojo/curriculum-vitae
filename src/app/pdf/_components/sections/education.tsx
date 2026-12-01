@@ -1,4 +1,5 @@
 import { resume } from "@/data";
+import { shownOn } from "@/lib/surface";
 import { displayInterval } from "@/lib/utils";
 import type { TEducation } from "@/schemas/education";
 
@@ -9,13 +10,11 @@ export function Education() {
   return (
     <Section title="Formation">
       <ul className="flex flex-col gap-1">
-        {resume.education
-          .filter((e) => e.pdf)
-          .map((e) => (
-            <li key={e.address.institution}>
-              <EducationHeader education={e} />
-            </li>
-          ))}
+        {shownOn(resume.education, "pdf").map((e) => (
+          <li key={e.address.institution}>
+            <EducationHeader education={e} />
+          </li>
+        ))}
       </ul>
     </Section>
   );

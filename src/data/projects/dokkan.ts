@@ -11,5 +11,5 @@ export const dokkan: TProject = {
   date: new Date("2025-01-01"),
   repository: "https://github.com/pmbjojo/dokkan",
   // website: "https://dokkan-explorer.vercel.app",
-  pdf: false,
+  show: ["web"],
 };
